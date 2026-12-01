@@ -1283,7 +1283,8 @@ body .adma button:not(.gold):not(.danger):not(.tvbtn):not(.codepill),body .stp .
 <div class="card" id="golfCard"><h2>Spel</h2><button class="ex hl" type="button" data-go="golf"><span class="ic"><svg class="i"><use href="#i-flag"/></svg></span><div><b>Ringenäs Golf Journey</b><small>Spring, hoppa och sänk ditt handicap – från 99 till +8</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button></div>
 <div class="card" id="teoriCard"><h2>Teori</h2><a class="ex" href="spelstrategi/"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Spelstrategi · DECADE</b><small>Tourgrupperna · bygg ditt beslut steg för steg</small></div><i><svg class="i"><use href="#i-next"/></svg></i></a></div>
 <div class="card hide" id="playList"><h2>Utmana dig själv</h2>
-<button class="ex" data-go="betting"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Bettingträning</b><small>5 omgångar · satsa smart och klättra i topplistan</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
+<button class="ex" data-go="betting" data-bv="c"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Bettingträning</b><small>5 omgångar · satsa smart och klättra i topplistan</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
+<button class="ex" data-go="betting" data-bv="vinter"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Bettingträning Vinter</b><small>8 omgångar · drives ute, utmaningar inne · skriv in koden</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
 <button class="ex" data-go="comp"><span class="ic"><svg class="i"><use href="#i-trophy"/></svg></span><div><b>Träningstävling</b><small>Live-topplista för dagens tävling · upp till 18 hål eller stationer</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
 <button class="ex" data-go="comp"><span class="ic"><svg class="i"><use href="#i-trophy"/></svg></span><div><b>Pulsstegen</b><small>3 varv · 5 stationer med hög puls · skriv in koden</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
 <button class="ex" data-go="comp"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Carrykoll 25–90</b><small>20 slag · Launch Pro · korridor efter hcp · skriv in koden</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
@@ -1297,7 +1298,7 @@ body .adma button:not(.gold):not(.danger):not(.tvbtn):not(.codepill),body .stp .
 </section>
 
 <section class="view hide" id="v-betting">
-<div class="navbar"><button class="nback" type="button" data-go="play" aria-label="Tillbaka till Spela"><svg class="i"><use href="#i-back"/></svg></button><div class="trail"><button type="button" data-go="home">Hem</button><span>›</span><button type="button" data-go="play">Spela</button><span>›</span><b>Bettingträning</b></div></div>
+<div class="navbar"><button class="nback" type="button" data-go="play" aria-label="Tillbaka till Spela"><svg class="i"><use href="#i-back"/></svg></button><div class="trail"><button type="button" data-go="home">Hem</button><span>›</span><button type="button" data-go="play">Spela</button><span>›</span><b class="betname">Bettingträning</b></div></div>
 <div class="betgate"></div><div class="chips sub3"><button class="chip" data-go="betting">Spela</button><button class="chip" data-go="board">Topplista</button><button class="chip" data-go="rules">Regler</button></div><div class="sesbar"></div>
 <div class="card hide" id="scc"><h2>Scorekort</h2><div id="scorecard"></div></div>
 <div class="card" id="formcard">
@@ -1321,9 +1322,9 @@ body .adma button:not(.gold):not(.danger):not(.tvbtn):not(.codepill),body .stp .
 </section>
 
 <section class="view hide" id="v-board">
-<div class="navbar"><button class="nback" type="button" data-go="play" aria-label="Tillbaka till Spela"><svg class="i"><use href="#i-back"/></svg></button><div class="trail"><button type="button" data-go="home">Hem</button><span>›</span><button type="button" data-go="play">Spela</button><span>›</span><b>Bettingträning</b></div></div>
+<div class="navbar"><button class="nback" type="button" data-go="play" aria-label="Tillbaka till Spela"><svg class="i"><use href="#i-back"/></svg></button><div class="trail"><button type="button" data-go="home">Hem</button><span>›</span><button type="button" data-go="play">Spela</button><span>›</span><b class="betname">Bettingträning</b></div></div>
 <div class="betgate"></div><div class="chips sub3"><button class="chip" data-go="betting">Spela</button><button class="chip" data-go="board">Topplista</button><button class="chip" data-go="rules">Regler</button></div><div class="sesbar"></div>
-<div class="card"><span class="live hide" id="live">LIVE</span><h2>Topplista – Bettingträning</h2>
+<div class="card"><span class="live hide" id="live">LIVE</span><h2>Topplista – <span class="betname">Bettingträning</span></h2>
 <div class="chips"><button class="chip on" data-mode="now">Pågående spel</button><button class="chip" data-mode="best">Bästa resultat</button></div>
 <div id="betHide"></div><div class="msg" id="place" style="margin:0 0 .5em"></div>
 <div id="board"></div><div id="betAdm"></div>
@@ -1333,15 +1334,12 @@ body .adma button:not(.gold):not(.danger):not(.tvbtn):not(.codepill),body .stp .
 </section>
 
 <section class="view hide" id="v-rules">
-<div class="navbar"><button class="nback" type="button" data-go="play" aria-label="Tillbaka till Spela"><svg class="i"><use href="#i-back"/></svg></button><div class="trail"><button type="button" data-go="home">Hem</button><span>›</span><button type="button" data-go="play">Spela</button><span>›</span><b>Bettingträning</b></div></div>
+<div class="navbar"><button class="nback" type="button" data-go="play" aria-label="Tillbaka till Spela"><svg class="i"><use href="#i-back"/></svg></button><div class="trail"><button type="button" data-go="home">Hem</button><span>›</span><button type="button" data-go="play">Spela</button><span>›</span><b class="betname">Bettingträning</b></div></div>
 <div class="chips sub3"><button class="chip" data-go="betting">Spela</button><button class="chip" data-go="board">Topplista</button><button class="chip" data-go="rules">Regler</button></div>
-<div class="card"><h2>Bettingträning – så fungerar det</h2>
-<p>1. Slå 10 drives – varje träff på fairway ger 1 poäng.</p>
-<p>2. Välj hur många av dessa poäng du vill betta på omgångens utmaning.</p>
-<p>3. <b>Lyckas</b> du får du din insats som bonus (omgång 5: insats × (multiplikator − 1)). <b>Misslyckas</b> du förlorar insatsen.</p>
-<p>4. Efter fem omgångar låser du in ditt resultat. Vill du spela igen skriver du in ditt namn på nytt. Namnet kan bara ändras innan första omgången.</p></div>
+<div class="card"><h2><span class="betname">Bettingträning</span> – så fungerar det</h2>
+<div id="rulesP"></div></div>
 <div class="card"><h2>Omgångarna</h2><div id="rlist"></div></div>
-<div class="card"><h2>Exempel</h2><p>Du träffar 7 fairways och bettar 4 poäng på en putt från 3 m. Sätter du den får du 7 + 4 = 11 poäng. Missar du får du 7 − 4 = 3 poäng.</p>
+<div class="card" id="exCard"><h2>Exempel</h2><p>Du träffar 7 fairways och bettar 4 poäng på en putt från 3 m. Sätter du den får du 7 + 4 = 11 poäng. Missar du får du 7 − 4 = 3 poäng.</p>
 <p>I sista omgången kan du betta hela din poäng. 10 poäng på en putt från 5 m (×3) ger +20 bonus om du lyckas, −10 om du missar.</p>
 <button class="go" data-go="betting">Börja spela</button></div>
 </section>
@@ -1357,13 +1355,22 @@ body .adma button:not(.gold):not(.danger):not(.tvbtn):not(.codepill),body .stp .
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="golf.js?v=6"></script>
 <script>
+const RULES_V=["Stanna en boll på 30 m-greenen.","Launch Pro 50 m – carry 47–53 m är godkänt.","Simulator 50–100 m – avståndet slumpas, Trackman avgör om slaget är godkänt.","Carry på matta 15 m ut – bollen ska landa på mattan.","Stanna en boll på 30 m-greenen.","Launch Pro 50 m – carry 47–53 m är godkänt.","Carry på matta 15 m ut – bollen ska landa på mattan.","Sista omgången: betta ALLA dina poäng i simulatorn (50–100 m). Välj innan: 1 godkänt slag ×2, 2 i rad ×4 eller 3 i rad ×8."];
+let betPref=null;
+const RTXT_C='<p>1. Slå 10 drives – varje träff på fairway ger 1 poäng.</p><p>2. Välj hur många av dessa poäng du vill betta på omgångens utmaning.</p><p>3. <b>Lyckas</b> du får du din insats som bonus (omgång 5: insats × (multiplikator − 1)). <b>Misslyckas</b> du förlorar insatsen.</p><p>4. Efter fem omgångar låser du in ditt resultat. Vill du spela igen skriver du in ditt namn på nytt. Namnet kan bara ändras innan första omgången.</p>';
+const RTXT_V='<p>1. Slå 5 drives utomhus – varje träff på fairway ger 1 poäng.</p><p>2. Gå in och betta så många poäng du vill (minst 1) på omgångens utmaning under tak.</p><p>3. <b>Lyckas</b> du får du din insats som bonus. <b>Misslyckas</b> du förlorar insatsen.</p><p>4. Sista omgången är all in i simulatorn. Välj innan hur många godkända slag i rad du går för: 1 ger ×2, 2 i rad ×4, 3 i rad ×8. Missar du förlorar du insatsen.</p><p>5. Efter åtta omgångar låser du in ditt resultat.</p>';
+const betN=s=>s&&s.format==="vinter"?8:5;
+const betV=()=>betSess?betSess.format==="vinter":betPref==="vinter";
+const BN=()=>betV()?8:5,BDR=()=>betV()?5:10;
+const rulesNow=()=>betV()?RULES_V:RULES;
+const MULT_C=[["2","3 m (×2)"],["3","5 m (×3)"],["5","8 m (×5)"]],MULT_V=[["2","1 godkänt (×2)"],["4","2 i rad (×4)"],["8","3 i rad (×8)"]];
 const RULES=["Putt från 3 m.","Chippa i ringen.","Träffa en liten fairway med driver.","Up & down – chippa och sätt en putt.","Sista omgången: betta ALLA dina poäng. Putt från 3 m ger ×2, 5 m ×3 och 8 m ×5."];
 const $=id=>document.getElementById(id);
 let view="home",mode="now",sent=null;
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 const played=p=>Object.keys(p.rounds||{}).length;
-function total(p){let t=0;for(let r=1;r<=5;r++){const x=(p.rounds||{})[r];if(!x)break;t+=x.drives+x.bonus}return Math.max(0,t+(+p.adj||0))}
-function best(p){let b=0;(p.history||[]).forEach(h=>b=Math.max(b,h.total));if(played(p)>=5)b=Math.max(b,total(p));return b}
+function total(p){let t=0;for(let r=1;r<=8;r++){const x=(p.rounds||{})[r];if(!x)break;t+=x.drives+x.bonus}return Math.max(0,t+(+p.adj||0))}
+function best(p){let b=0;(p.history||[]).forEach(h=>b=Math.max(b,h.total));if(played(p)>=BN())b=Math.max(b,total(p));return b}
 const SB_URL="https://fpodgapzvcvzhutrrsuq.supabase.co",SB_KEY="sb_publishable_HGdeNNMGIc8xby7Kf9Q7fQ_DbKf-6hB";
 const sb=(SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
 const API=sb?SB_URL:"";
@@ -1385,10 +1392,20 @@ me=me||{};me.rounds=me.rounds||{};me.history=me.history||[];
 function save(){store("bt_me"+(betSid?"_"+betSid:""),JSON.stringify(me))}
 const mine=()=>me;
 
-for(let i=0;i<=10;i++)$("drives").add(new Option(i,i));
-seg("drives");seg("ok");seg("dist");
+let betBuilt="";
+function betBuild(){const k=betV()?"v":"c";if(betBuilt===k)return;betBuilt=k;
+  const d=$("drives"),dv=d.value;d.textContent="";for(let i=0;i<=BDR();i++)d.add(new Option(i,i));d.value=+dv<=BDR()?dv:"0";
+  const m=$("dist");m.textContent="";(betV()?MULT_V:MULT_C).forEach(([v,t])=>m.add(new Option(t,v)));
+  ["drivesseg","distseg"].forEach(i=>{const x=$(i);if(x)x.remove()});seg("drives");seg("dist");
+  const dl=document.querySelector('label[for="drives"]');if(dl)dl.textContent="Antal fairway-träffar av "+BDR()+" drives";
+  const dsl=document.querySelector('label[for="dist"]');if(dsl)dsl.textContent=betV()?"Välj innan: hur många i rad":"Putt du bettar på";
+  $("rlist").textContent="";rulesNow().forEach((t,i)=>{const e=document.createElement("div");e.className="rl";const b=document.createElement("b");b.textContent="Omgång "+(i+1)+": ";e.append(b,t);$("rlist").appendChild(e)});
+  const rp=$("rulesP");if(rp)rp.innerHTML=betV()?RTXT_V:RTXT_C;const ec=$("exCard");if(ec)ec.classList.toggle("hide",betV());
+  document.querySelectorAll(".betname").forEach(x=>x.textContent=betV()?"Bettingträning Vinter":"Bettingträning");
+}
+seg("ok");betBuild();
 $("name").value=store("bt_name")||"";
-RULES.forEach((t,i)=>{const d=document.createElement("div");d.className="rl";const b=document.createElement("b");b.textContent="Omgång "+(i+1)+": ";d.append(b,t);$("rlist").appendChild(d)});
+
 
 const ORD={home:0,play:1,comp:1.5,betting:2,board:3,rules:4,contact:5,admin:6,tv:7,golf:1.6};
 function go(v,np){
@@ -1400,7 +1417,7 @@ function go(v,np){
   const swap=()=>{render();if(scrollY>0)window.scrollTo({top:0,behavior:"instant"})};
   if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.dataset.dir=dir;document.startViewTransition(swap)}else swap();
 }
-document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go);const m=e.target.closest("[data-mode]");if(m){mode=m.dataset.mode;render()}});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g&&g.dataset.bv){betPref=g.dataset.bv;betBuild()}if(g)go(g.dataset.go);const m=e.target.closest("[data-mode]");if(m){mode=m.dataset.mode;render()}});
 
 function rowEl(i,p,val,sub,isMe){
   const r=document.createElement("div");r.className="row"+(i===0?" first":"")+(isMe?" me":"");const key=mode+"|"+(p.pid||p.name)+"|"+(p.ts||"");if(prevV[key]!==undefined&&prevV[key]!==val)r.classList.add("bump");prevV[key]=val;
@@ -1412,11 +1429,11 @@ function rowEl(i,p,val,sub,isMe){
 }
 function state(){
   const p=mine(),r=played(p)+1,drives=+$("drives").value;
-  return{p,r,drives,max:r<5?drives:total(p)+drives,mult:r<5?2:+$("dist").value};
+  const N=BN();return{p,r,drives,max:r<N?drives:total(p)+drives,mult:r<N?2:+$("dist").value};
 }
 function renderPlay(){
-  const p=mine(),n=played(p);
-  const done=n>=5,showRes=!!sent||done||!!lockedMsg;
+  betBuild();const p=mine(),n=played(p),N=BN();
+  const done=n>=N,showRes=!!sent||done||!!lockedMsg;
   $("formcard").classList.toggle("hide",showRes);
   $("result").classList.toggle("hide",!showRes);if(!showRes){lastRes="";conf=0}
   $("minec").classList.add("hide");renderCard(p);$("scc").classList.toggle("hide",n===0);
@@ -1433,10 +1450,10 @@ function renderPlay(){
   }
   const {r,max,mult,drives}=state();
   $("dots").textContent="";
-  for(let i=1;i<=5;i++){const s=document.createElement("span");s.className=i<r?"d":i===r?"c":"";s.textContent=i;$("dots").appendChild(s)}
-  $("rtitle").textContent="Omgång "+r+" av 5"+(betHidden()&&r>5-betSess.hide_last?" 🤫":"");
-  $("rule").textContent="Utmaning: "+RULES[r-1];
-  $("distw").classList.toggle("hide",r<5);if(n>0)$("name").value=p.name||$("name").value;$("namebox").classList.toggle("hide",n>0);
+  for(let i=1;i<=N;i++){const s=document.createElement("span");s.className=i<r?"d":i===r?"c":"";s.textContent=i;$("dots").appendChild(s)}
+  $("rtitle").textContent="Omgång "+r+" av "+N+(betHidden()&&r>N-betSess.hide_last?" 🤫":"");
+  $("rule").textContent="Utmaning: "+rulesNow()[r-1];
+  $("distw").classList.toggle("hide",r<N);if(n>0)$("name").value=p.name||$("name").value;$("namebox").classList.toggle("hide",n>0);
   $("bet").max=max;$("betl").textContent=max<1?"Inga poäng att betta – skicka in omgången":"Poäng du bettar (1–"+max+")";{const z=max<1;$("bet").classList.toggle("hide",z);const q=document.querySelector(".seg.q");if(q)q.classList.toggle("hide",z);const ol=document.querySelector('label[for="ok"]');if(ol)ol.classList.toggle("hide",z);const os=$("okseg");if(os)os.classList.toggle("hide",z)}
   const bet=+$("bet").value,ok=$("ok").value==="1";
   if(bet>=1&&bet<=max){const bonus=ok?bet*(mult-1):-bet;$("pv").textContent="Omgången ger "+(drives+bonus)+" poäng ("+drives+" "+(bonus>=0?"+ ":"− ")+Math.abs(bonus)+")"}
@@ -1451,7 +1468,7 @@ function ranked(){
     .map(p=>({...p,v:key(p)})).sort((a,b)=>b.v-a.v||played(b)-played(a));
 }
 function renderBoard(){
-  {const h=$("betHide");if(h){h.textContent="";if(betHidden()){const d=el("div","chide");d.append(el("b",null,"Sista "+(betSess.hide_last>1?betSess.hide_last+" omgångarna":"omgången")+" är hemlig"+(betSess.hide_last>1?"a":"")),el("small",null,"Topplistan visar bara de första "+(5-betSess.hide_last)+" omgångarna. Slutställningen avslöjas av tränaren."));h.append(d)}}
+  {const h=$("betHide");if(h){h.textContent="";if(betHidden()){const d=el("div","chide");d.append(el("b",null,"Sista "+(betSess.hide_last>1?betSess.hide_last+" omgångarna":"omgången")+" är hemlig"+(betSess.hide_last>1?"a":"")),el("small",null,"Topplistan visar bara de första "+(BN()-betSess.hide_last)+" omgångarna. Slutställningen avslöjas av tränaren."));h.append(d)}}
    const a=$("betAdm");if(a){a.textContent="";if(apin&&betSess&&betSess.hide_last>0){const bt=el("button","go",betSess.revealed?"Dölj de sista igen":"Avslöja slutställningen!");bt.onclick=async()=>{bt.disabled=true;try{if(await aRpc("admin_comp_update",{p_pin:apin,p_code:betSess.id,p_op:betSess.revealed?"unreveal":"reveal",p_value:null}))await betRefreshSess()}catch(e){}bt.disabled=false};a.append(bt)}}}
   document.querySelectorAll("[data-mode]").forEach(c=>c.classList.toggle("on",c.dataset.mode===mode));
   const b=$("board");b.textContent="";const l=ranked();
@@ -1459,9 +1476,9 @@ function renderBoard(){
   $("place").textContent=i>=0?"Du ligger på plats "+(i+1)+" av "+l.length+" – klättra högre!":"";
   if(!l.length)b.textContent="Inga resultat ännu – bli först!";
   l.forEach((p,k)=>{
-    b.appendChild(rowEl(k,p,p.v,mode==="best"?(p.ts?new Date(p.ts).toLocaleDateString("sv-SE"):"Inlåst resultat"):"Omgång "+played(p)+"/5",isMe(p)));
+    b.appendChild(rowEl(k,p,p.v,mode==="best"?(p.ts?new Date(p.ts).toLocaleDateString("sv-SE"):"Inlåst resultat"):"Omgång "+played(p)+"/"+BN(),isMe(p)));
   });
-  const n=played(mine());$("bPlay").textContent=n>=5?"Lås in resultatet":n>0?"Fortsätt spela":"Börja spela";
+  betBuild();const n=played(mine());$("bPlay").textContent=n>=BN()?"Lås in resultatet":n>0?"Fortsätt spela":"Börja spela";
 }
 function render(){document.body.dataset.view=view;if(view==="admin")renderAdmin();if(view==="play")playResume();if(view==="tv"){tvShow();try{if(tvId)history.replaceState({v:"tv"},"","#tv-"+tvId)}catch(e){}}if(view==="comp")compShow();if(window.RGJ){if(view==="golf")RGJ.show();else RGJ.hide()}requestAnimationFrame(placeScene);
   ["home","play","comp","betting","board","rules","contact","admin","tv","golf"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==view));
@@ -1517,13 +1534,13 @@ function renderCard(p){
   const el=$("scorecard");el.textContent="";const n=played(p);if(!n)return;
   const t=document.createElement("table");t.className="sc";
   const rows=[["Omg",null],["Träffar",x=>x.drives],["Insats",x=>x.bet],["Bonus",x=>(x.bonus>0?"+":"")+x.bonus],["Poäng",x=>x.drives+x.bonus]];
-  const sum=k=>{let s=0;for(let r=1;r<=5;r++){const x=p.rounds[r];if(x)s+=k(x)}return s};
+  const N=BN();const sum=k=>{let s=0;for(let r=1;r<=N;r++){const x=p.rounds[r];if(x)s+=k(x)}return s};
   const tots=["Tot",sum(x=>x.drives),sum(x=>x.bet),sum(x=>x.bonus),total(p)];
   rows.forEach(([lab,f],i)=>{
     const tr=document.createElement("tr");if(i===0)tr.className="h";
     const th=document.createElement("th");th.textContent=lab;tr.appendChild(th);
-    for(let r=1;r<=5;r++){const x=p.rounds[r],td=document.createElement("td");
-      td.textContent=i===0?r:(x?f(x):"–");if(i>0&&!x)td.className="e";if(r===n+1&&n<5)td.classList.add("cur");tr.appendChild(td)}
+    for(let r=1;r<=N;r++){const x=p.rounds[r],td=document.createElement("td");
+      td.textContent=i===0?r:(x?f(x):"–");if(i>0&&!x)td.className="e";if(r===n+1&&n<N)td.classList.add("cur");tr.appendChild(td)}
     const tt=document.createElement("td");tt.className="t";tt.textContent=tots[i];tr.appendChild(tt);t.appendChild(tr)});
   const nm=document.createElement("div");nm.className="scn";nm.textContent=p.name||"";
   el.append(nm,t);
@@ -1536,7 +1553,7 @@ const qb=document.createElement("div");qb.className="seg q";qb.style.marginTop="
 [["Min",m=>1],["Hälften",m=>Math.ceil(m/2)],["Max",m=>m]].forEach(([t,f])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{const m=state().max;if(m>=1){$("bet").value=f(m);renderPlay()}};qb.appendChild(b)});
 $("bet").after(qb);
 window.addEventListener("popstate",e=>{const v=(e.state&&e.state.v)||location.hash.slice(1)||"home";if(ORD[v]!==undefined&&v!==view)go(v,true)});
-$("bLock").onclick=async()=>{const p=mine();if(played(p)<5)return;$("bLock").disabled=true;const sp=API?shared.find(isMe):null;const entry={total:total(sp||p),ts:Date.now(),name:p.name};me={name:"",rounds:{},history:[...(p.history||[]),entry],ts:Date.now()};save();lockedMsg={total:entry.total,name:entry.name};store("bt_name","");$("name").value="";await push();loadAll();$("bLock").disabled=false;render();window.scrollTo(0,0);confetti()};
+$("bLock").onclick=async()=>{const p=mine();if(played(p)<BN())return;$("bLock").disabled=true;const sp=API?shared.find(isMe):null;const entry={total:total(sp||p),ts:Date.now(),name:p.name};me={name:"",rounds:{},history:[...(p.history||[]),entry],ts:Date.now()};save();lockedMsg={total:entry.total,name:entry.name};store("bt_name","");$("name").value="";await push();loadAll();$("bLock").disabled=false;render();window.scrollTo(0,0);confetti()};
 $("bAgain").onclick=()=>{lockedMsg=null;sent=null;$("name").value="";store("bt_name","");render();window.scrollTo(0,0);setTimeout(()=>$("name").focus(),60)};
 
 (function(){
@@ -1654,10 +1671,10 @@ function betUse(sid,sess){
   betSid=sid;betSess=sess||null;store("bt_bsid",sid||"");betPid=(sid&&store("bt_pid_"+sid))||myPid;
   me=betLoadMe();shared=[];sent=null;lockedMsg=null;
   if($("name"))$("name").value=me.name||store("bt_name")||"";
-  if(sid){loadAll();if(!sess)betRefreshSess()}betBar();
+  if(sid){loadAll();if(!sess)betRefreshSess()}betBar();if($("rlist"))betBuild();
 }
 async function betRefreshSess(){if(!sb||!betSid)return;try{const r=await sb.rpc("session_get",{p_id:betSid});if(!r.error){if(!r.data){betUse(null);render();return}
-  const was=betSess&&betSess.id===r.data.id?betSess.revealed:null;betSess=r.data;betBar();
+  const was=betSess&&betSess.id===r.data.id?betSess.revealed:null;betSess=r.data;betBar();betBuild();
   if(was===false&&betSess.revealed&&betSess.hide_last>0){await loadAll();if(view==="board"&&!matchMedia("(prefers-reduced-motion:reduce)").matches)revealFx(()=>{renderBoard();setTimeout(()=>{const f=document.querySelector("#board .row.first");if(f)f.classList.add("win");confetti()},500)});else{renderBoard();renderPlay()}}
   else if(was!==betSess.revealed){renderBoard();renderPlay()}}}catch(e){}}
 const betHidden=()=>!!(betSess&&betSess.hide_last>0&&!betSess.revealed);
@@ -1730,7 +1747,7 @@ async function renderAdmin(){
     const g=el("div","admtiles");
     const tile=(ic,t,sub,k)=>{const n=open.filter(x=>exK(x)===k).length;const b=el("button","ex");b.innerHTML='<span class="ic"><svg class="i"><use href="#'+ic+'"/></svg></span><div><b></b><small></small></div><i><svg class="i"><use href="#i-next"/></svg></i>';b.querySelector("b").textContent=t;b.querySelector("small").textContent=(n?n+" pågår · ":"")+sub;b.onclick=()=>{admPage=k;admFocus=1;renderAdmin();scrollTo({top:0,behavior:"smooth"})};g.append(b)};
     tile("i-trophy","Träningstävling","Live-topplista · upp till 18 hål eller stationer","comp");
-    tile("i-target","Bettingträning","5 omgångar · satsa smart och klättra","bet");
+    tile("i-target","Bettingträning","5 omgångar, eller Vinter med 8 · satsa smart och klättra","bet");
     tile("i-club","Driver med låsning","18 drives · pott och låsputt var tredje hål","drive");
     tile("i-flag","Mellan lamporna","18 drives · bara ledaren syns","lampor");
     tile("i-trophy","Pulsstegen","3 varv · 5 stationer med hög puls · självgående","puls");
@@ -1816,12 +1833,13 @@ async function renderAdmin(){
   if(admPage==="bet"&&!admBetSid){
     if(ttl)ttl.textContent="Bettingträning";
     const nm=el("input");nm.placeholder="t.ex. Juniorer "+dag();nm.maxLength=40;
-    const hl=el("label",null,"Spänning");const sh=el("select");[["0","Visa allt live"],["1","Dölj sista omgången"],["2","Dölj sista 2 omgångarna"]].forEach(([v,t])=>{const o=el("option",null,t);o.value=v;sh.append(o)});
+    const vl=el("label",null,"Variant");const vs=el("select");[["c","Klassisk · 5 omgångar à 10 drives"],["vinter","Vinter · 8 omgångar à 5 drives"]].forEach(([v,t])=>{const o=el("option",null,t);o.value=v;vs.append(o)});
+    const hl=el("label",null,"Spänning");const sh=el("select");const fillH=()=>{const cur=sh.value;sh.textContent="";const H=[["0","Visa allt live"],["1","Dölj sista omgången"],["2","Dölj sista 2 omgångarna"]];if(vs.value==="vinter")H.push(["3","Dölj sista 3 omgångarna (6–8)"]);H.forEach(([v,t])=>{const o=el("option",null,t);o.value=v;sh.append(o)});sh.value=vs.value==="vinter"&&!cur?"3":(H.some(h=>h[0]===cur)?cur:"0")};vs.onchange=()=>{sh.value="";fillH()};fillH();
     const b=el("button","go","Starta bettingpass");const m=msg();
-    b.onclick=async()=>{b.disabled=true;try{const bname=nm.value.trim()||"Bettingpass "+dag();const r=await aRpc("admin_session_create",{p_pin:apin,p_kind:"betting",p_name:bname,p_holes:5,p_mode:"points",p_unit:"hal",p_hide:+sh.value});
+    b.onclick=async()=>{b.disabled=true;try{const vin=vs.value==="vinter";const bname=nm.value.trim()||(vin?"Bettingträning Vinter ":"Bettingpass ")+dag();const r=await aRpc("admin_session_create",{p_pin:apin,p_kind:"betting",p_name:bname,p_holes:vin?8:5,p_mode:"points",p_unit:"hal",p_hide:+sh.value,p_format:vin?"vinter":null});
       if(!r||!r.code)throw 0;await renderAdmin();admMsg("Passet är startat! Koden är "+r.code+".");showCode(r.code,bname,r.id)}
       catch(e){admMsg("Det gick inte att starta passet.",1)}finally{b.disabled=false}};
-    box.append(el("label",null,"Namn på passet (valfritt)"),nm,hl,sh,b,m);setTimeout(()=>{if(admFocus){admFocus=0;nm.focus()}},50);
+    box.append(vl,vs,el("label",null,"Namn på passet (valfritt)"),nm,hl,sh,b,m);setTimeout(()=>{if(admFocus){admFocus=0;nm.focus()}},50);
     listSess(bets);return;
   }
   if(admPage==="bet"&&admBetSid){
@@ -1843,7 +1861,7 @@ async function renderAdmin(){
       f.forEach(r=>{
         const c=el("div","admrow"+(r.blocked?" blk":""));
         const n=Object.keys(r.rounds||{}).length;
-        const head=el("div","admh");head.append(el("b",null,r.name||"(utan namn)"),el("small",null,"Omgång "+n+"/5 · "+total(r)+" p · bästa "+best(r)+(r.blocked?" · DOLD":"")+(r.adj?" · justerat "+(r.adj>0?"+":"")+r.adj:"")));
+        const head=el("div","admh");head.append(el("b",null,r.name||"(utan namn)"),el("small",null,"Omgång "+n+"/"+betN(s)+" · "+total(r)+" p · bästa "+best(r)+(r.blocked?" · DOLD":"")+(r.adj?" · justerat "+(r.adj>0?"+":"")+r.adj:"")));
         const act=el("div","adma");
         const adj=el("input");adj.type="number";adj.placeholder="± p";adj.value=r.adj||"";adj.className="admin-adj";
         const bA=el("button",null,"Justera");bA.onclick=()=>op(r.pid,"adj",adj.value,"Poäng justerade.");
@@ -1862,7 +1880,7 @@ async function renderAdmin(){
 function sessRow(c,compact,inside){
   const w=el("div","admrow sessrow"+(c.status==="closed"?" blk":""));
   const top=el("div","srtop");
-  const info=el("div","admh");const nmEl=el("b",null,lmpTitle(c));nmEl.prepend(el("i","sdot "+(c.status==="open"?"on":"off")));info.append(nmEl,el("small",null,(fmtName(c)?fmtName(c)+" · ":"")+(c.kind==="betting"?"Bettingpass"+(c.hide_last?" · dolda: "+c.hide_last+(c.revealed?" (avslöjade)":""):""):c.holes+" "+unitW(c,c.holes)+" · "+(c.mode==="strokes"?"slag":"poäng")+(c.hide_last?" · dolda: "+c.hide_last+(c.revealed?" (avslöjade)":""):""))+" · "+(c.players||0)+" spelare · "+(c.status==="open"?"pågår":"avslutad")+" · "+new Date(c.created_at).toLocaleDateString("sv-SE")));
+  const info=el("div","admh");const nmEl=el("b",null,lmpTitle(c));nmEl.prepend(el("i","sdot "+(c.status==="open"?"on":"off")));info.append(nmEl,el("small",null,(fmtName(c)?fmtName(c)+" · ":"")+(c.kind==="betting"?(c.format==="vinter"?"Bettingträning Vinter":"Bettingpass")+(c.hide_last?" · dolda: "+c.hide_last+(c.revealed?" (avslöjade)":""):""):c.holes+" "+unitW(c,c.holes)+" · "+(c.mode==="strokes"?"slag":"poäng")+(c.hide_last?" · dolda: "+c.hide_last+(c.revealed?" (avslöjade)":""):""))+" · "+(c.players||0)+" spelare · "+(c.status==="open"?"pågår":"avslutad")+" · "+new Date(c.created_at).toLocaleDateString("sv-SE")));
   const code=el("button","codepill",c.code);code.title="Visa koden stort";code.onclick=()=>showCode(c.code,lmpTitle(c),c.id);
   if(c.status==="open")top.append(info,code);else top.append(info);
   w.append(top);
@@ -2817,7 +2835,7 @@ function tvDraw(anim){
   if(!tvId||tvGone){list.innerHTML='<p class="tvempty">Passet finns inte längre.</p>';const n=$("tvName");if(n)n.textContent="Storbild";return}
   if(!s)return;
   $("tvName").textContent=lmpTitle(s);
-  $("tvInfo").textContent=(s.kind==="betting"?"Bettingträning · 5 omgångar":(fmtName(s)?fmtName(s)+" · ":"")+s.holes+" "+unitW(s,s.holes)+" · "+(s.mode==="strokes"?"slag – lägst vinner":"poäng – högst vinner"))+(s.status==="closed"?" · avslutat":"");
+  $("tvInfo").textContent=(s.kind==="betting"?(s.format==="vinter"?"Bettingträning Vinter · 8 omgångar":"Bettingträning · 5 omgångar"):(fmtName(s)?fmtName(s)+" · ":"")+s.holes+" "+unitW(s,s.holes)+" · "+(s.mode==="strokes"?"slag – lägst vinner":"poäng – högst vinner"))+(s.status==="closed"?" · avslutat":"");
   const code=$("tvCode");if(code&&code.textContent!==s.code){code.textContent=s.status==="open"?s.code:"Stängt";const q=$("tvQr");if(q){if(s.status==="open")tvQr(q,SITE+"#kod-"+s.code);else q.textContent=""}}
   const hd=$("tvHide");if(hd){hd.textContent="";if(s.hide_last>0&&!s.revealed){const n=s.hide_last;const t=lmpOn(s)?"Bara ledaren syns. Drive 16–18 är hemliga":n>1?"Sista "+n+" "+(s.kind==="betting"?"omgångarna":unitW(s,n))+" är hemliga":(s.kind==="betting"?"Sista omgången är hemlig":s.unit==="station"?"Sista stationen är hemlig":"Sista hålet är hemligt");hd.append(el("div","tvsec","🤫 "+t))}}
   const ad=$("tvAdm");if(ad){ad.textContent="";if(apin&&s.hide_last>0){const b=el("button","go",s.revealed?"Dölj de sista igen":"Avslöja slutställningen!");b.onclick=async()=>{b.disabled=true;try{await aRpc("admin_comp_update",{p_pin:apin,p_code:s.id,p_op:s.revealed?"unreveal":"reveal",p_value:null});await tvFetch()}catch(e){}b.disabled=false};ad.append(b)}}
@@ -2826,7 +2844,7 @@ function tvDraw(anim){
   r.forEach((p,i)=>{const o=tvPrev[p.pid];if(o!=null&&o!==i)tvMove[p.pid]={d:o-i,until:now+10000};tvPrev[p.pid]=i});
   list.textContent="";
   if(!r.length){list.innerHTML='<p class="tvempty">Väntar på första resultatet…<br><small>Scanna QR-koden och kör igång!</small></p>';return}
-  const vis=s.kind==="comp"?(s.revealed?s.holes:s.holes-s.hide_last):(s.revealed?5:5-s.hide_last);
+  const vis=s.kind==="comp"?(s.revealed?s.holes:s.holes-s.hide_last):(s.revealed?betN(s):betN(s)-s.hide_last);
   let place=0,last=null;
   (crOn(s)?crList(r,s):lmpList(r,s)).forEach((p,i)=>{
     const key=s.kind==="comp"&&s.mode==="strokes"?(p.played?p.val/p.played:0)+"|"+p.played:p.val+"|"+p.played;if(key!==last){place=i+1;last=key}
@@ -2884,17 +2902,18 @@ async function tvEdit(p){
     c.append(el("label",null,"Omgångar – fyll i eller rätta"));
     const tb=el("div","bred");const hdr=el("div","brow h");["Omg","Träffar","Insats","Lyckad","Poäng"].forEach(t=>hdr.append(el("span",null,t)));tb.append(hdr);
     const rows=[];
-    for(let r=1;r<=5;r++){const x=R0[r]||null;const row=el("div","brow");row.append(el("b",null,String(r)));
-      const dv=el("select");dv.append(new Option("–",""));for(let k=0;k<=10;k++)dv.append(new Option(String(k),String(k)));dv.value=x?String(x.drives):"";
+    const BNs=betN(s),vin=BNs===8;
+    for(let r=1;r<=BNs;r++){const x=R0[r]||null;const row=el("div","brow");row.append(el("b",null,String(r)));
+      const dv=el("select");dv.append(new Option("–",""));for(let k=0;k<=(vin?5:10);k++)dv.append(new Option(String(k),String(k)));dv.value=x?String(x.drives):"";
       const bt=el("input");bt.inputMode="numeric";bt.value=x?String(x.bet):"";bt.placeholder="0";
       const ok=el("button","okb"+(x&&x.ok?" on":""),x&&x.ok?"✓":"✗");ok.type="button";let okv=x?!!x.ok:false;ok.onclick=()=>{okv=!okv;ok.classList.toggle("on",okv);ok.textContent=okv?"✓":"✗";calc()};
-      let mu=null;if(r===5){mu=el("select","mul");[["2","3 m ×2"],["3","5 m ×3"],["5","8 m ×5"]].forEach(([v,t])=>mu.append(new Option(t,v)));mu.value=x?String(x.mult||2):"2";mu.onchange=()=>calc()}
+      let mu=null;if(r===BNs){mu=el("select","mul");(vin?[["2","1 ×2"],["4","2 i rad ×4"],["8","3 i rad ×8"]]:[["2","3 m ×2"],["3","5 m ×3"],["5","8 m ×5"]]).forEach(([v,t])=>mu.append(new Option(t,v)));mu.value=x?String(x.mult||2):"2";mu.onchange=()=>calc()}
       const pt=el("span","bpt","–");
       const okw=el("div","okw");okw.append(ok);if(mu)okw.append(mu);
       row.append(dv,bt,okw,pt);tb.append(row);rows.push({dv,bt,get ok(){return okv},mu,pt});dv.onchange=()=>calc();bt.oninput=()=>calc()}
     const val=el("div","tvav");
-    const build=()=>{const out={};let tot=0;for(let r=1;r<=5;r++){const R=rows[r-1];if(R.dv.value===""){for(let q=r;q<=5;q++)rows[q-1].pt.textContent="–";break}
-      const d=+R.dv.value,mult=r===5?+R.mu.value:2,max=r<5?d:tot+d;let b=Math.round(+(R.bt.value||0))||0;b=Math.max(0,Math.min(max,b));
+    const build=()=>{const out={};let tot=0;for(let r=1;r<=BNs;r++){const R=rows[r-1];if(R.dv.value===""){for(let q=r;q<=BNs;q++)rows[q-1].pt.textContent="–";break}
+      const d=+R.dv.value,mult=r===BNs?+R.mu.value:2,max=r<BNs?d:tot+d;let b=Math.round(+(R.bt.value||0))||0;b=Math.max(0,Math.min(max,b));
       const bonus=b<1?0:(R.ok?b*(mult-1):-b);out[r]={drives:d,bet:b,ok:R.ok,mult,bonus};tot+=d+bonus;R.pt.textContent=String(d+bonus)}
       return{out,tot}};
     const calc=()=>{const {tot}=build();val.innerHTML="";val.append(el("b",null,String(Math.max(0,tot+adj))),el("small",null,"poäng totalt"+(adj?" ("+(adj>0?"+":"")+adj+" justerat)":"")))};
