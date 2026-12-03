@@ -1284,7 +1284,7 @@ body .adma button:not(.gold):not(.danger):not(.tvbtn):not(.codepill),body .stp .
 <div class="card" id="teoriCard"><h2>Teori</h2><a class="ex" href="spelstrategi/"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Spelstrategi · DECADE</b><small>Tourgrupperna · bygg ditt beslut steg för steg</small></div><i><svg class="i"><use href="#i-next"/></svg></i></a></div>
 <div class="card hide" id="playList"><h2>Utmana dig själv</h2>
 <button class="ex" data-go="betting" data-bv="c"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Bettingträning</b><small>5 omgångar · satsa smart och klättra i topplistan</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
-<button class="ex" data-go="betting" data-bv="vinter"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Bettingträning Vinter</b><small>8 omgångar · drives ute, utmaningar inne · skriv in koden</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
+<button class="ex" data-go="betting" data-bv="vinter"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Bettingträning Vinter</b><small>8 omgångar à 6 drives · simulator och Launch Pro · skriv in koden</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
 <button class="ex" data-go="comp"><span class="ic"><svg class="i"><use href="#i-trophy"/></svg></span><div><b>Träningstävling</b><small>Live-topplista för dagens tävling · upp till 18 hål eller stationer</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
 <button class="ex" data-go="comp"><span class="ic"><svg class="i"><use href="#i-trophy"/></svg></span><div><b>Pulsstegen</b><small>3 varv · 5 stationer med hög puls · skriv in koden</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
 <button class="ex" data-go="comp"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Carrykoll 25–90</b><small>20 slag · Launch Pro · korridor efter hcp · skriv in koden</small></div><i><svg class="i"><use href="#i-next"/></svg></i></button>
@@ -1305,6 +1305,7 @@ body .adma button:not(.gold):not(.danger):not(.tvbtn):not(.codepill),body .stp .
 <h2 id="rtitle">Din omgång</h2>
 <div class="dots" id="dots"></div>
 <div id="namebox"><label for="name">Ditt namn</label><input id="name" maxlength="30" placeholder="Förnamn Efternamn"><div class="msg hide" id="nameNote" style="margin:.3em 0 0">Namnet är låst efter första omgången.</div></div>
+<div id="hcpw" class="hide"><label for="hcpc">Din hcp-klass</label><select id="hcpc"><option value="0">0–10</option><option value="1">11–20</option><option value="2">21–36</option><option value="3">37+</option></select></div>
 <label for="drives">Antal fairway-träffar av 10 drives</label><select id="drives"></select>
 <div id="distw" class="hide"><label for="dist">Putt du bettar på</label>
 <select id="dist"><option value="2">3 m (×2)</option><option value="3">5 m (×3)</option><option value="5">8 m (×5)</option></select></div>
@@ -1355,13 +1356,16 @@ body .adma button:not(.gold):not(.danger):not(.tvbtn):not(.codepill),body .stp .
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="golf.js?v=6"></script>
 <script>
-const RULES_V=["Stanna en boll på 30 m-greenen.","Launch Pro 50 m – carry 47–53 m är godkänt.","Simulator 50–100 m – avståndet slumpas, Trackman avgör om slaget är godkänt.","Carry på matta 15 m ut – bollen ska landa på mattan.","Stanna en boll på 30 m-greenen.","Launch Pro 50 m – carry 47–53 m är godkänt.","Carry på matta 15 m ut – bollen ska landa på mattan.","Sista omgången: betta ALLA dina poäng i simulatorn (50–100 m). Välj innan: 1 godkänt slag ×2, 2 i rad ×4 eller 3 i rad ×8."];
+const LP_K=[[36,44],[34,46],[32,48],[30,50]];const SIM="Simulator – ett slag inom godkänt område, Trackman avgör.",LP="Launch Pro 40 m carry – godkänt inom din hcp-korridor.";
+const RULES_V=[SIM,LP,SIM,LP,SIM,LP,SIM,"Sista omgången: betta ALLA dina poäng. Launch Pro 40 m carry inom din hcp-korridor ger dubbla insatsen."];
 let betPref=null;
 const RTXT_C='<p>1. Slå 10 drives – varje träff på fairway ger 1 poäng.</p><p>2. Välj hur många av dessa poäng du vill betta på omgångens utmaning.</p><p>3. <b>Lyckas</b> du får du din insats som bonus (omgång 5: insats × (multiplikator − 1)). <b>Misslyckas</b> du förlorar insatsen.</p><p>4. Efter fem omgångar låser du in ditt resultat. Vill du spela igen skriver du in ditt namn på nytt. Namnet kan bara ändras innan första omgången.</p>';
-const RTXT_V='<p>1. Slå 5 drives utomhus – varje träff på fairway ger 1 poäng.</p><p>2. Gå in och betta så många poäng du vill (minst 1) på omgångens utmaning under tak.</p><p>3. <b>Lyckas</b> du får du din insats som bonus. <b>Misslyckas</b> du förlorar insatsen.</p><p>4. Sista omgången är all in i simulatorn. Välj innan hur många godkända slag i rad du går för: 1 ger ×2, 2 i rad ×4, 3 i rad ×8. Missar du förlorar du insatsen.</p><p>5. Efter åtta omgångar låser du in ditt resultat.</p>';
+const RTXT_V='<p>1. Välj din hcp-klass innan första omgången.</p><p>2. Slå 6 drives – varje träff på fairway ger 1 poäng.</p><p>3. Betta så många av omgångens poäng du vill (minst 1) på utmaningen. Udda omgångar: ett slag i simulatorn inom godkänt område – Trackman avgör. Jämna omgångar: Launch Pro, 40 m carry inom din korridor: hcp 0–10 36–44 m, 11–20 34–46 m, 21–36 32–48 m, 37+ 30–50 m.</p><p>4. <b>Lyckas</b> du får du din insats som bonus. <b>Misslyckas</b> du förlorar insatsen.</p><p>5. Sista omgången är speciell: där kan du betta ALLA dina poäng.</p><p>6. Efter åtta omgångar låser du in ditt resultat.</p>';
 const betN=s=>s&&s.format==="vinter"?8:5;
 const betV=()=>betSess?betSess.format==="vinter":betPref==="vinter";
-const BN=()=>betV()?8:5,BDR=()=>betV()?5:10;
+const BN=()=>betV()?8:5,BDR=()=>betV()?6:10;
+const hcpK=()=>{const v=store("bt_hcp");return v===null||v===""?null:+v};
+const ruleFor=r=>{const t=rulesNow()[r-1];if(!betV()||r%2)return t;const k=hcpK();return t+(k===null?" Välj hcp-klass ovan.":" Din korridor: "+LP_K[k][0]+"–"+LP_K[k][1]+" m.")};
 const rulesNow=()=>betV()?RULES_V:RULES;
 const MULT_C=[["2","3 m (×2)"],["3","5 m (×3)"],["5","8 m (×5)"]],MULT_V=[["2","1 godkänt (×2)"],["4","2 i rad (×4)"],["8","3 i rad (×8)"]];
 const RULES=["Putt från 3 m.","Chippa i ringen.","Träffa en liten fairway med driver.","Up & down – chippa och sätt en putt.","Sista omgången: betta ALLA dina poäng. Putt från 3 m ger ×2, 5 m ×3 och 8 m ×5."];
@@ -1403,7 +1407,7 @@ function betBuild(){const k=betV()?"v":"c";if(betBuilt===k)return;betBuilt=k;
   const rp=$("rulesP");if(rp)rp.innerHTML=betV()?RTXT_V:RTXT_C;const ec=$("exCard");if(ec)ec.classList.toggle("hide",betV());
   document.querySelectorAll(".betname").forEach(x=>x.textContent=betV()?"Bettingträning Vinter":"Bettingträning");
 }
-seg("ok");betBuild();
+seg("ok");betBuild();{const h=$("hcpc"),k=hcpK();if(k!==null)h.value=k;else h.selectedIndex=-1;seg("hcpc");h.addEventListener("input",()=>{store("bt_hcp",h.value);renderPlay()})}
 $("name").value=store("bt_name")||"";
 
 
@@ -1429,7 +1433,7 @@ function rowEl(i,p,val,sub,isMe){
 }
 function state(){
   const p=mine(),r=played(p)+1,drives=+$("drives").value;
-  const N=BN();return{p,r,drives,max:r<N?drives:total(p)+drives,mult:r<N?2:+$("dist").value};
+  const N=BN();return{p,r,drives,max:r<N?drives:total(p)+drives,mult:r<N||betV()?2:+$("dist").value};
 }
 function renderPlay(){
   betBuild();const p=mine(),n=played(p),N=BN();
@@ -1452,8 +1456,8 @@ function renderPlay(){
   $("dots").textContent="";
   for(let i=1;i<=N;i++){const s=document.createElement("span");s.className=i<r?"d":i===r?"c":"";s.textContent=i;$("dots").appendChild(s)}
   $("rtitle").textContent="Omgång "+r+" av "+N+(betHidden()&&r>N-betSess.hide_last?" 🤫":"");
-  $("rule").textContent="Utmaning: "+rulesNow()[r-1];
-  $("distw").classList.toggle("hide",r<N);if(n>0)$("name").value=p.name||$("name").value;$("namebox").classList.toggle("hide",n>0);
+  $("rule").textContent="Utmaning: "+ruleFor(r);
+  $("distw").classList.toggle("hide",r<N||betV());$("hcpw").classList.toggle("hide",!betV()||n>0);if(n>0)$("name").value=p.name||$("name").value;$("namebox").classList.toggle("hide",n>0);
   $("bet").max=max;$("betl").textContent=max<1?"Inga poäng att betta – skicka in omgången":"Poäng du bettar (1–"+max+")";{const z=max<1;$("bet").classList.toggle("hide",z);const q=document.querySelector(".seg.q");if(q)q.classList.toggle("hide",z);const ol=document.querySelector('label[for="ok"]');if(ol)ol.classList.toggle("hide",z);const os=$("okseg");if(os)os.classList.toggle("hide",z)}
   const bet=+$("bet").value,ok=$("ok").value==="1";
   if(bet>=1&&bet<=max){const bonus=ok?bet*(mult-1):-bet;$("pv").textContent="Omgången ger "+(drives+bonus)+" poäng ("+drives+" "+(bonus>=0?"+ ":"− ")+Math.abs(bonus)+")"}
@@ -1502,6 +1506,7 @@ function init(){
 $("send").onclick=async()=>{
   const name=played(state().p)>0?state().p.name:$("name").value.trim();const {p,r,drives,max,mult}=state();
   if(!name){bad("Skriv ditt namn.");return}
+  if(betV()&&hcpK()===null){bad("Välj din hcp-klass.");return}
   let bet=+$("bet").value;
   if(max<1)bet=0;
   else if(!Number.isInteger(bet)||bet<1||bet>max){bad("Du måste betta minst 1 och högst "+max+" poäng.");return}
@@ -1833,7 +1838,7 @@ async function renderAdmin(){
   if(admPage==="bet"&&!admBetSid){
     if(ttl)ttl.textContent="Bettingträning";
     const nm=el("input");nm.placeholder="t.ex. Juniorer "+dag();nm.maxLength=40;
-    const vl=el("label",null,"Variant");const vs=el("select");[["c","Klassisk · 5 omgångar à 10 drives"],["vinter","Vinter · 8 omgångar à 5 drives"]].forEach(([v,t])=>{const o=el("option",null,t);o.value=v;vs.append(o)});
+    const vl=el("label",null,"Variant");const vs=el("select");[["c","Klassisk · 5 omgångar à 10 drives"],["vinter","Vinter · 8 omgångar à 6 drives"]].forEach(([v,t])=>{const o=el("option",null,t);o.value=v;vs.append(o)});
     const hl=el("label",null,"Spänning");const sh=el("select");const fillH=()=>{const cur=sh.value;sh.textContent="";const H=[["0","Visa allt live"],["1","Dölj sista omgången"],["2","Dölj sista 2 omgångarna"]];if(vs.value==="vinter")H.push(["3","Dölj sista 3 omgångarna (6–8)"]);H.forEach(([v,t])=>{const o=el("option",null,t);o.value=v;sh.append(o)});sh.value=vs.value==="vinter"&&!cur?"3":(H.some(h=>h[0]===cur)?cur:"0")};vs.onchange=()=>{sh.value="";fillH()};fillH();
     const b=el("button","go","Starta bettingpass");const m=msg();
     b.onclick=async()=>{b.disabled=true;try{const vin=vs.value==="vinter";const bname=nm.value.trim()||(vin?"Bettingträning Vinter ":"Bettingpass ")+dag();const r=await aRpc("admin_session_create",{p_pin:apin,p_kind:"betting",p_name:bname,p_holes:vin?8:5,p_mode:"points",p_unit:"hal",p_hide:+sh.value,p_format:vin?"vinter":null});
