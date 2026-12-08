@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tränarmöte 2027 – Ringenäs Tränare</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<style>
+/* Ringenäs identitet 2027 */
+:root{color-scheme:dark;--n950:#0a141b;--bg:#101d26;--n700:#172a36;--header:#0d1820;--card:#16262f;--line:rgba(216,200,164,.2);--gold:#e0bb4a;--sand:#d8c8a4;--muted2:#a99d82;--text:#fff;--font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 50% 0,var(--n700),var(--bg) 55%,var(--n950));background-attachment:fixed;color:var(--text);font:400 16px/1.55 var(--font);padding-bottom:env(safe-area-inset-bottom)}
+.bar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:var(--header);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wm{font:300 12px/1 var(--font);letter-spacing:.32em;color:var(--text);text-decoration:none;white-space:nowrap}
+.wm b{font-weight:600;color:var(--gold)}
+.step{font:400 12px var(--font);letter-spacing:.08em;color:var(--sand)}
+main{max-width:640px;margin:0 auto;padding:28px 18px 40px}
+main.tv{max-width:1500px}
+.eyebrow{font:600 11px/1.3 var(--font);letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin:0 0 10px}
+h1,h2{font-weight:300;letter-spacing:.01em;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.1}
+h2{font-size:clamp(24px,6vw,34px);line-height:1.18}
+p{margin:0 0 14px;color:var(--sand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 16px}
+label{display:block;font:600 11px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--sand);margin:6px 0 8px}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);font:400 17px var(--font);padding:14px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;font:600 15px/1 var(--font);letter-spacing:.04em;border:0;cursor:pointer;text-decoration:none}
+.go{background:var(--gold);color:var(--bg);width:100%}
+.ghost{background:none;color:var(--sand);border:1px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:10px;margin-top:18px}
+.row .btn{flex:1}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 6px}
+.scale button,.choice button{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:12px;font:300 22px var(--font);min-height:54px;cursor:pointer}
+.scale button.on,.choice button.on{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted2)}
+.choice{display:grid;gap:8px;margin-top:14px}
+.choice button{font:400 17px var(--font);text-align:left;padding:0 18px}
+.fact{font-size:14px;color:var(--muted2);border-left:2px solid var(--line);padding-left:12px;margin:4px 0 0}
+.err{color:var(--gold);font-size:14px;min-height:20px;margin-top:10px}
+.wave{display:block;width:84px;height:8px;margin:2px 0 18px}
+.hz{display:flex;justify-content:center;margin-top:34px;opacity:.85}
+.hz img{width:180px}
+/* Resultat */
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.q{font:400 17px/1.35 var(--font);margin:0 0 4px}
+.q small{display:block;color:var(--muted2);font-size:13px;margin-top:2px}
+.track{position:relative;height:96px;margin:18px 6px 4px;border-bottom:1px solid var(--line)}
+.tick{position:absolute;bottom:-18px;font-size:11px;color:var(--muted2);transform:translateX(-50%)}
+.dot{position:absolute;bottom:6px;transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.dot i{width:24px;height:24px;border-radius:50%;background:var(--sand);color:var(--bg);display:flex;align-items:center;justify-content:center;font:600 11px var(--font);font-style:normal}
+main.tv .dot i{width:32px;height:32px;font-size:14px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:13px;color:var(--sand)}
+.flag{font:600 11px var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.bars{margin-top:12px}
+.bars>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.bars span{color:var(--sand);font-size:13px}
+.bars .top{color:var(--text)}
+.quote{border-top:1px solid var(--line);padding:10px 0;color:var(--text)}
+.quote span{display:block;font-size:12px;color:var(--muted2)}
+.who{font-size:13px;color:var(--sand)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;animation:p 2s infinite}
+@keyframes p{50%{opacity:.25}}
+main.tv .q{font-size:22px}
+main.tv h1{font-size:56px}
+</style>
+</head>
+<body>
+<div class="bar"><a class="wm" href="../">RINGENÄS <b>TRÄNARE</b></a><span class="step" id="step"></span></div>
+<main id="app"></main>
+<script>
+const SB_URL="https://fpodgapzvcvzhutrrsuq.supabase.co",SB_KEY="sb_publishable_HGdeNNMGIc8xby7Kf9Q7fQ_DbKf-6hB";
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const KODEN="2027";
+const Q=[
+ {id:"helhet",t:"scale",q:"Hur nöjd är du med 2026 som helhet?",f:"Omsättning +27 % jan–sep. Resultat +376 tkr jan–sep.",lo:"Inte alls",hi:"Mycket"},
+ {id:"vinter",t:"scale",q:"Hur väl klarar vi vintern ekonomiskt?",f:"Nov gav ca 70–75 tkr. Nollpunkten är ca 165 tkr i månaden.",lo:"Dåligt",hi:"Bra"},
+ {id:"lektionspris",t:"choice",q:"Privatlektion 50 min kostar 1 150 kr. 2027 ska vi …",f:"Haverdal tar 800–950 kr.",o:["Sänka","Behålla","Höja till ca 1 250 kr","Höja mer"]},
+ {id:"kurser",t:"scale",q:"Hur bra fungerade våra kurser 2026?",f:"153 av 231 gick bara en kurs.",lo:"Dåligt",hi:"Bra"},
+ {id:"nyborjare",t:"choice",q:"Nybörjarkurser 2027 – hur många?",f:"88 % fyllnad. 2 av 3 blev medlemmar. Inga datum inlagda för 2027.",o:["Färre","Lika många som 2026","Fler","Dubbelt så många"]},
+ {id:"junior",t:"scale",q:"Hur bra mår juniorverksamheten?",f:"3 SM-silver. Men 103 av 244 slutade mellan sommar och höst.",lo:"Dåligt",hi:"Bra"},
+ {id:"juniorpris",t:"choice",q:"Juniorernas terminsavgifter 2027 …",f:"Junior vår/höst 995 kr. Haverdal tar 1 000–1 850 kr för vintern.",o:["Sänka","Behålla","Höja lite","Höja och ge mer"]},
+ {id:"proffs",t:"choice",q:"Lektion Proffs, 575 kr. 2027 ska den …",f:"Billigaste timmen vi har. 53 % av lektionsintäkten i november.",o:["Behålla som i dag","Höja priset","Ingå i proffsavgiften","Göras om helt"]},
+ {id:"gratis",t:"choice",q:"Gratislektionerna …",f:"Ca 20 % av vår bokade tid. 1 av 19 blev betalande.",o:["Ta bort","Begränsa och följa upp","Behålla som i dag"]},
+ {id:"team",t:"scale",q:"Hur bra fungerar vi tre som team?",f:"Ärligt. Det här är bara vi.",lo:"Dåligt",hi:"Riktigt bra"},
+ {id:"andra",t:"text",q:"En sak vi måste ändra 2027?",f:"Skriv som du skulle säga det."}
+];
+const $=s=>document.querySelector(s),app=$("#app");
+function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rid(){return (crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/-/g,"")}
+function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function wave(){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 84 8");s.classList.add("wave");s.innerHTML='<path d="M1 5 C 12 0, 22 0, 32 4 S 52 8, 62 4 S 76 1, 83 3" fill="none" stroke="#e0bb4a" stroke-width="1.6" stroke-linecap="round"/>';return s}
+function hz(){const d=h("div","hz");const i=new Image();i.src="../ologga.svg";i.alt="";d.append(i);return d}
+let pid=st("tm_pid"),sec=st("tm_sec");if(!pid){pid=rid();sec=rid();st("tm_pid",pid);st("tm_sec",sec)}
+let ans={};try{ans=JSON.parse(st("tm_ans")||"{}")}catch(e){ans={}}
+let namn=st("tm_namn")||"",kod=st("tm_kod")||"";
+async function spara(){st("tm_ans",JSON.stringify(ans));if(!sb)return;const{error}=await sb.rpc("survey_save",{p_code:kod,p_pid:pid,p_secret:sec,p_name:namn,p_answers:ans});if(error)throw error}
+const params=new URLSearchParams(location.search);
+function start(){
+ $("#step").textContent="";app.className="";app.innerHTML="";
+ const c=h("div","card");
+ c.append(h("p","eyebrow","Tränarmöte 2027"),h("h1",null,"Vad tycker du egentligen?"),wave(),h("p",null,"Tio snabba frågor och en fråga att skriva svaret på. Det tar fem minuter. Svaren visas på skärmen under mötet, med namn. Ärligt slår snällt."));
+ const ki=h("input");ki.inputMode="numeric";ki.placeholder="Koden";ki.value=kod;
+ const ni=h("input");ni.placeholder="Ditt namn";ni.value=namn;ni.autocomplete="given-name";
+ const err=h("div","err"),b=h("button","btn go","Kör");
+ c.append(h("label",null,"Kod"),ki,h("label",null,"Namn"),ni,b,err);
+ b.onclick=()=>{if(ki.value.trim()!==KODEN){err.textContent="Fel kod.";return}if(!ni.value.trim()){err.textContent="Skriv ditt namn.";return}kod=ki.value.trim();namn=ni.value.trim().slice(0,40);st("tm_kod",kod);st("tm_namn",namn);fraga(0)};
+ const r=h("button","btn ghost","Visa resultatet");r.style.width="100%";r.style.marginTop="10px";r.onclick=()=>{if(ki.value.trim()!==KODEN){err.textContent="Skriv koden först.";return}kod=KODEN;st("tm_kod",kod);resultat()};
+ c.append(r);app.append(c,hz());
+}
+function fraga(i){
+ window.scrollTo(0,0);const x=Q[i];$("#step").textContent=(i+1)+" / "+Q.length;app.innerHTML="";
+ const c=h("div","card");c.append(h("p","eyebrow","Fråga "+(i+1)),h("h2",null,x.q),h("p","fact",x.f));
+ const err=h("div","err");let val=ans[x.id];
+ if(x.t==="scale"){const g=h("div","scale");for(let n=1;n<=10;n++){const b=h("button",val===n?"on":"",String(n));b.onclick=()=>{val=n;ans[x.id]=n;g.querySelectorAll("button").forEach(z=>z.classList.toggle("on",z===b));nx.disabled=false};g.append(b)}const e=h("div","ends");e.append(h("span",null,"1 · "+x.lo),h("span",null,x.hi+" · 10"));c.append(g,e)}
+ else if(x.t==="choice"){const g=h("div","choice");x.o.forEach(o=>{const b=h("button",val===o?"on":"",o);b.onclick=()=>{val=o;ans[x.id]=o;g.querySelectorAll("button").forEach(z=>z.classList.toggle("on",z===b));nx.disabled=false};g.append(b)});c.append(g)}
+ else{const t=h("textarea");t.maxLength=400;t.value=val||"";t.placeholder="Kort är bra.";t.oninput=()=>{ans[x.id]=t.value.slice(0,400);nx.disabled=false};c.style.marginBottom="16px";c.append(t)}
+ const row=h("div","row"),bk=h("button","btn ghost","Tillbaka"),nx=h("button","btn go",i===Q.length-1?"Skicka":"Nästa");
+ nx.disabled=x.t!=="text"&&val==null;bk.onclick=()=>i?fraga(i-1):start();
+ nx.onclick=async()=>{nx.disabled=true;try{await spara();i===Q.length-1?klar():fraga(i+1)}catch(e){err.textContent="Kunde inte spara. Kolla nätet och försök igen.";nx.disabled=false}};
+ row.append(bk,nx);c.append(row,err);app.append(c);
+}
+function klar(){
+ $("#step").textContent="Klart";app.innerHTML="";const c=h("div","card");
+ c.append(h("p","eyebrow","Tack "+namn),h("h1",null,"Nu vet vi vad du tycker."),wave(),h("p",null,"Du kan ändra dina svar fram till mötet. Öppna sidan igen och kör."));
+ const a=h("button","btn go","Se resultatet");a.onclick=resultat;const b=h("button","btn ghost","Ändra mina svar");b.style.width="100%";b.style.marginTop="10px";b.onclick=()=>fraga(0);
+ c.append(a,b);app.append(c,hz());
+}
+let timer=null;
+async function resultat(){
+ const tv=params.has("tv");app.className=tv?"tv":"";$("#step").textContent="";
+ let rows=[];try{const{data,error}=await sb.rpc("survey_board",{p_code:kod||KODEN});if(error)throw error;rows=data||[]}catch(e){app.innerHTML="";app.append(h("p","err","Kunde inte hämta svaren."));return}
+ app.innerHTML="";const head=h("div");head.style.marginBottom="22px";
+ const l=h("p","eyebrow");l.append(h("span","live"),document.createTextNode("Live · "+rows.length+" svar"));
+ head.append(l,h("h1",null,"Så tycker vi."),wave(),h("p","who",rows.length?"Svar från "+rows.map(r=>r.name.trim().charAt(0).toUpperCase()+" = "+r.name).join(" · ")+".":"Inga svar än."));
+ if(!tv){const t=h("a","btn ghost","Visa på storskärm");t.href="?tv=1";t.style.marginTop="6px";head.append(t)}
+ app.append(head);const g=h("div","res");
+ Q.forEach((x,i)=>{const c=h("div","card"),q=h("p","q",(i+1)+". "+x.q);c.append(q);
+  const vals=rows.map(r=>({n:r.name,v:(r.answers||{})[x.id]})).filter(o=>o.v!=null&&o.v!=="");
+  if(x.t==="scale"){const tr=h("div","track");[1,5,10].forEach(n=>{const t=h("span","tick",String(n));t.style.left=((n-1)/9*100)+"%";tr.append(t)});
+   const by={};vals.forEach(o=>{(by[o.v]=by[o.v]||[]).push(o.n)});
+   Object.keys(by).forEach(v=>{const d=h("div","dot");d.style.left=((v-1)/9*100)+"%";by[v].forEach(n=>{const k=h("i",null,n.trim().charAt(0).toUpperCase());k.title=n;d.append(k)});tr.append(d)});
+   c.append(tr);const m=h("div","meta");
+   if(vals.length){const nums=vals.map(o=>+o.v),avg=nums.reduce((a,b)=>a+b,0)/nums.length,spr=Math.max(...nums)-Math.min(...nums);
+    m.append(h("span",null,"Snitt "+avg.toFixed(1).replace(".",",")+" · spridning "+spr));if(spr>=4)m.append(h("span","flag","Prata om"));else if(vals.length>1)m.append(h("span",null,"Ganska eniga"))}
+   else m.append(h("span",null,"Inga svar än"));c.append(m)}
+  else if(x.t==="choice"){const b=h("div","bars");const cnt=x.o.map(o=>({o,n:vals.filter(v=>v.v===o).map(v=>v.n)}));const mx=Math.max(0,...cnt.map(z=>z.n.length));
+   cnt.forEach(z=>{const r=h("div");const a=h("div",z.n.length&&z.n.length===mx?"top":"",z.o);r.append(a,h("span",null,z.n.length?z.n.join(", "):"–"));b.append(r)});
+   c.append(b);const d=cnt.filter(z=>z.n.length).length;if(d>=2){const m=h("div","meta");m.append(h("span",null,""),h("span","flag","Inte eniga"));c.append(m)}}
+  else{if(!vals.length)c.append(h("p","fact","Inga svar än."));vals.forEach(o=>{const d=h("div","quote",o.v);d.append(h("span",null,o.n));c.append(d)})}
+  g.append(c)});
+ app.append(g);clearTimeout(timer);timer=setTimeout(resultat,5000);
+}
+if(params.has("tv")||params.has("visa")){kod=KODEN;resultat()}else start();
+</script>
+</body>
+</html>
