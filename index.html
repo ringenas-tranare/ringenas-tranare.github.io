@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://ringenas-tranare.github.io/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ringenäs Tränare – guldbollen och ön på horisonten">
+<meta property="og:image:alt" content="Ringenäs Tränare – guldbollen och vågorna">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Ringenäs Tränare","description":"Golflektioner, custom fitting, kurser och Trackman-simulator med PGA-tränare på Ringenäs Golf.","url":"https://ringenas-tranare.github.io/","image":"https://ringenas-tranare.github.io/og-image.jpg","telephone":"+4635161590","email":"oskar@ringenas.com","address":{"@type":"PostalAddress","streetAddress":"Strandlida 469","postalCode":"305 91","addressLocality":"Halmstad","addressCountry":"SE"},"parentOrganization":{"@type":"Organization","name":"Ringenäs Golf AB","url":"https://ringenas.com/"},"sameAs":["https://instagram.com/ringenastranare"]}</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -167,7 +167,7 @@ nav::before{background:#3a4f64}
 .row.bump{animation:bump 1.4s ease}
 @keyframes bump{0%{background:rgba(224,187,74,.45)}100%{background:transparent}}
 .row.bump .pts{animation:pop .5s ease}
-/* Havet, ön och hösten */
+/* Havet och hösten */
 :root{--copper:#b56a3a}
 body{background:radial-gradient(ellipse at 40% -10%,rgba(207,202,187,.10),transparent 55%),linear-gradient(180deg,#1c2a3a 0%,#121e2b 45%,#0b141d 100%) fixed}
 .hero{background-clip:border-box}
@@ -646,7 +646,7 @@ label.keep input{width:20px;height:20px;margin:0;accent-color:var(--gold)}
 .hnav .go{margin:0}
 /* Topplista: rubrikrad */
 .rowh{display:grid;grid-template-columns:44px 1fr auto;gap:8px;padding:0 12px 6px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-/* Rubinnäktergalar över ön (bara på startsidan) – diskreta, studsande småfågelflykt */
+/* Rubinnäktergalar över havet (bara på startsidan) – diskreta, studsande småfågelflykt */
 .scene .birds{display:none}
 body[data-view="home"] .scene .birds{display:inline}
 .scene .birds .bd{fill:#6c675b}
@@ -970,14 +970,14 @@ input:focus-visible,select:focus-visible{outline:none!important}
 
 /* Röd tråd: aktiv flik/val = Ringenäs-blått glas (guld bara för det viktiga) */
 .chip.on,.seg button.on,.chips.sub3 .chip.on,.ctabs .chip.on,.tvbtn,.adm3 .tvbtn{background:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.05) 46%,rgba(255,255,255,0) 60%),linear-gradient(180deg,#f2d78a 0%,#e0bb4a 52%,#cfa63a 100%)!important;color:#101d26!important;-webkit-text-fill-color:#101d26;border:1px solid rgba(240,205,120,.6)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -6px 12px -6px rgba(10,20,27,.45),0 4px 14px rgba(224,187,74,.35)!important}
-/* Mindre header (2026-10-28): lägre kort och mindre logga – ön och fyren syns kvar i nederkanten */
+/* Mindre header (2026-10-28): lägre kort och mindre logga – havet och fyren syns kvar i nederkanten */
 #v-home .hero{padding-top:24px!important;padding-bottom:108px!important}
 #v-home .hero .xl{width:min(150px,40vw)!important}
 #v-home .hero .xl+.eyebrow{margin-top:10px!important}
 #v-home .hero h1{font-size:clamp(1.2rem,5.4vw,1.75rem)!important}
 @media(max-width:600px){#v-home .hero{padding-top:52px!important}}
 </style><link rel="stylesheet" href="golf.css?v=6"><style id="startsida">
-/* Startsidan (nov 2026): kvällsön i guldlinjer, guldlogga, Boka lektion på första skärmen */
+/* Startsidan (nov 2026): guldlogga och vågbandet, Boka lektion på första skärmen */
 #ph{position:absolute;top:0;left:0;width:100%;height:100svh;z-index:0;pointer-events:none;display:none;background-color:#0a141b;background-repeat:no-repeat;background-image:linear-gradient(180deg,rgba(10,20,27,.35) 0%,rgba(10,20,27,.25) 30%,rgba(10,20,27,0) 48%,rgba(10,20,27,0) 70%,rgba(10,20,27,.6) 90%,#0a141b 100%);background-size:100% 100%,cover}
 #v-home .hero .lxsea{display:block;height:200px;flex:none}
 @media (max-height:760px){.glogo{width:100px!important;height:52px!important}.lx1{font-size:clamp(26px,7vw,46px)!important}#v-home .hero h1.lux{margin-top:14px!important}.lxline{margin:14px auto 12px!important}#v-home .hero a.lxbtn{margin-top:16px!important;height:48px!important}#v-home .hero .lxsea{height:170px}body[data-view=home] #v-home .hero{padding-top:max(60px,6svh)!important}}
@@ -1013,7 +1013,7 @@ body button.go{border-radius:99px!important}
 body nav{bottom:max(16px,env(safe-area-inset-bottom,0px))!important;border-radius:99px!important}
 body nav button{border-radius:99px!important}
 .scene.bd{height:430px}
-/* Spela och Kontakt: samma kväll som startsidan – ön i toppen, korten glider upp över havet */
+/* Spela och Kontakt: samma kväll som startsidan – havet i toppen, korten glider upp över havet */
 body[data-view=play] #ph,body[data-view=contact] #ph{display:block;height:300px!important;background-image:linear-gradient(180deg,rgba(10,20,27,.3) 0%,rgba(10,20,27,0) 40%,rgba(10,20,27,0) 100%)!important;background-color:transparent!important;-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent);mask-image:linear-gradient(180deg,#000 76%,transparent);background-size:100% 100%,max(100%,907px) auto!important;background-position:0 0,50% calc(225px - max(100vw,907px)*.3125)!important}
 body[data-view=play] main,body[data-view=contact] main{position:relative;z-index:1}
 body[data-view=play] .scene,body[data-view=play] .top,body[data-view=contact] .scene,body[data-view=contact] .top{display:none!important}
@@ -1030,7 +1030,7 @@ a.lxbtn.shcta:active{transform:translateY(4px);box-shadow:inset 0 0 0 1.5px rgba
 a.lxbtn.shcta:focus-visible{outline:2px solid #5ab0ff;outline-offset:4px}
 .phero .eyebrow{background:linear-gradient(180deg,#fff7e3,#d8c8a4);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 </style><style id="identitet2027">
-/* Identitet 2027 (nov 2026): Lyx i grunden. Lek i detaljerna. Navy/sand/guld, ön på horisonten, guldknapp. Glas bara på knappen och menyn. */
+/* Identitet 2027 (nov 2026): Lyx i grunden. Lek i detaljerna. Navy/sand/guld, vågbandet på horisonten, guldknapp. Glas bara på knappen och menyn. */
 body[data-view=home]{background:radial-gradient(ellipse at 50% 12%,#172a36 0%,#101d26 55%,#0a141b 100%) fixed!important}
 body[data-view=home] #ph{background:none!important;background-color:transparent!important}
 #v-home .hero .glogo{filter:drop-shadow(0 0 18px rgba(224,187,74,.22))}
@@ -1040,13 +1040,13 @@ body[data-view=home] #ph{background:none!important;background-color:transparent!
 #v-home .hero a.lxbtn{font:600 16px/1 Montserrat,Inter,sans-serif!important;letter-spacing:.04em!important;color:#101d26!important;background:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.06) 46%,rgba(255,255,255,0) 60%),linear-gradient(180deg,#f2d78a 0%,#e0bb4a 52%,#cfa63a 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 4px rgba(120,85,10,.35),0 4px 0 #a07f24,0 12px 26px -8px rgba(0,0,0,.6)!important;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 #v-home .hero a.lxbtn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 0 #a07f24,0 6px 14px -6px rgba(0,0,0,.6)!important}
 #v-home .hero a.lxbtn:focus-visible{outline:2px solid #e0bb4a!important}
-#v-home .hero .lxsea{position:relative;width:min(100%,560px);height:150px;margin:0 auto;background:url(ologga.svg) 50% calc(100% - 2px)/72% auto no-repeat}
+#v-home .hero .lxsea{position:relative;width:min(100%,560px);height:150px;margin:0 auto;background:none}
 
 #v-home .hero{padding-bottom:14px!important}
 #v-home .hero .lxwave{position:relative!important;bottom:auto!important;margin-top:10px!important;flex:none}
 @media (max-height:760px){#v-home .hero .lxsea{height:120px}}
-/* En linjevikt (nov 2026): ö-loggan i sand med lika tjocka linjer, vågbandet i samma drag och i dubbla ö-loggans bredd */
-#v-home .hero .lxsea{width:min(100%,640px)!important;max-width:100%!important;height:auto!important;aspect-ratio:100/17.5;margin:8px auto 0!important;background:url(ologga.svg) 50% 0/50% auto no-repeat,url(vagor.svg) 50% 100%/100% auto no-repeat!important}
+/* Ingen ö (dec 2026): bara vågbandet på horisonten */
+#v-home .hero .lxsea{width:min(100%,640px)!important;max-width:100%!important;height:auto!important;aspect-ratio:100/3.7;margin:28px auto 0!important;background:url(vagor.svg) 50% 100%/100% auto no-repeat!important}
 #v-home .hero .lxsea::after{display:none!important}
 #v-home .hero .lxwave{display:none!important}
 body[data-view=home] .hero .inst{background:transparent!important;border:1px solid rgba(216,200,164,.6)!important;color:#d8c8a4!important}
@@ -1140,9 +1140,9 @@ body small,body .sub,body .msg,body .ps,label{color:#d8c8a4}
 body .top{background:rgba(16,29,38,.94)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:1px solid rgba(216,200,164,.14)}
 .top b{font-weight:300!important;letter-spacing:.34em!important;color:#fff}
 .lg{filter:drop-shadow(0 0 8px rgba(224,187,74,.2))!important}
-/* Spela och Kontakt: rubriken står ovanför ön på horisonten */
-.sh{min-height:0!important;padding-bottom:84px!important}
-.sh::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:calc(min(36vw,210px)*.246 + min(72vw,420px)*.037 + 6px);background:url(ologga.svg) 50% 0/min(36vw,210px) auto no-repeat,url(vagor.svg) 50% 100%/min(72vw,420px) auto no-repeat;pointer-events:none}
+/* Spela och Kontakt: rubriken står ovanför vågbandet */
+.sh{min-height:0!important;padding-bottom:44px!important}
+.sh::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:calc(min(72vw,420px)*.037 + 6px);background:url(vagor.svg) 50% 100%/min(72vw,420px) auto no-repeat;pointer-events:none}
 .sh{min-height:236px!important}
 .sh h1{font-weight:300!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important}
 .sh p{color:#d8c8a4!important;font-weight:300!important;filter:none!important}
@@ -1370,7 +1370,7 @@ body .adma button:not(.gold):not(.danger):not(.tvbtn):not(.codepill),body .stp .
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script src="golf.js?v=6"></script>
+<script src="golf.js?v=7"></script>
 <script>
 const LP_K=[[36,44],[34,46],[32,48],[30,50]];const SIM="Simulator – ett slag inom godkänt område, Trackman avgör.",LP="Launch Pro 40 m carry – godkänt inom din hcp-korridor.";
 const RULES_V=[SIM,LP,SIM,LP,SIM,LP,SIM,"Sista omgången: betta ALLA dina poäng. Launch Pro 40 m carry inom din hcp-korridor ger dubbla insatsen."];
@@ -3045,7 +3045,7 @@ init();
 function place(){if(document.body.dataset.view!=="home")return;var b=document.querySelector("#v-home .lxbtn"),sea=document.querySelector("#v-home .lxsea");if(!b||!sea)return;
 var vw=document.documentElement.clientWidth,vh=innerHeight,wide=vw/vh>0.75,AR=wide?2400/1376:1080/1934,HZ=0.545,IX=wide?0.477:0.43;
 var bb=b.getBoundingClientRect().bottom+scrollY,sr=sea.getBoundingClientRect(),seaTop=sr.top+scrollY,seaH=sr.height;
-var target=seaTop+seaH*0.55; /* horisonten mitt i ö-zonen under knappen */
+var target=seaTop+seaH*0.55; /* horisonten under knappen */
 var w=Math.max(vw,target/HZ*AR,(vh*0.9)*AR),h=w/AR,y=target-HZ*h,x=vw/2-IX*w;x=Math.min(0,Math.max(vw-w,x));
 var bottom=Math.max(y+h,seaTop+seaH+120);
 ph.style.height=bottom+"px";ph.style.backgroundImage="linear-gradient(180deg,rgba(10,20,27,.35) 0px,rgba(10,20,27,.22) "+Math.round(target*0.55)+"px,rgba(10,20,27,0) "+Math.round(bb)+"px,rgba(10,20,27,0) "+Math.round(target+seaH*0.35)+"px,rgba(10,20,27,.75) "+Math.round(bottom-60)+"px,#0a141b "+Math.round(bottom)+"px)";

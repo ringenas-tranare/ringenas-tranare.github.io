@@ -143,7 +143,7 @@ function golfer(c,g,lv){
   c.restore();
 }
 
-/* === Bakgrund: Ringenäs driving range – mulen Hallandshimmel, havet med ön och fyren längst bort,
+/* === Bakgrund: Ringenäs driving range – mulen Hallandshimmel, havet med fyren längst bort,
    rangen med bollnät, målgreener och belysningsmaster, kala björkar, Golfcentret i svart trä,
    puttinggreenen och flaggstången vid start, och slagbåsens svarta spaljéer närmast. === */
 let skyG=null,clouds=[];
@@ -155,10 +155,9 @@ function bg(c,g){
   c.fillStyle="rgba(236,240,244,.5)";for(const k of clouds){const x=wrap(k.x-d*.02,LW+260)-130;for(const b of k.b){c.beginPath();c.ellipse(x+b[0],k.y+b[1],b[2],b[2]*.5,0,0,7);c.fill()}}
   // havet längst bort
   c.fillStyle="#8797a6";c.fillRect(0,hz,LW,16);c.fillStyle="rgba(255,255,255,.2)";for(let i=0;i<5;i++)c.fillRect(wrap(i*131-d*.03,LW),hz+3+i*2.4,30,.7);
-  // ön med fyren och den röda bojen
+  // fyren och den röda bojen
   const ix=wrap(LW*.7-d*.04,LW+260)-130;
-  c.fillStyle="#26323d";c.beginPath();c.moveTo(ix-70,hz+7);c.quadraticCurveTo(ix-20,hz-5,ix+15,hz-3);c.quadraticCurveTo(ix+55,hz-1,ix+80,hz+7);c.fill();
-  c.fillStyle="#ece6dd";c.fillRect(ix+2,hz-19,4.5,16);c.fillStyle="#26323d";c.fillRect(ix+1.2,hz-22,6,3);
+    c.fillStyle="#ece6dd";c.fillRect(ix+2,hz-19,4.5,16);c.fillStyle="#26323d";c.fillRect(ix+1.2,hz-22,6,3);
   const bt=(performance.now()/1000)%6;if(bt<2.2){c.fillStyle="rgba(255,216,74,"+(.32*(1-Math.abs(bt-1.1)/1.1))+")";c.beginPath();c.moveTo(ix+4,hz-20.5);c.lineTo(ix+90,hz-28);c.lineTo(ix+90,hz-13);c.fill()}
   c.fillStyle="#ffd84a";c.beginPath();c.arc(ix+4,hz-20.5,1.3,0,7);c.fill();c.fillStyle="#c4473c";c.fillRect(ix+110,hz+9,2,4);
   // trädrand bortom rangen
@@ -558,7 +557,7 @@ function buildClubhouse(fin){
   g.userData.waves=[];g.traverse(o=>{if(o.name==="flag"||o.name==="pen")g.userData.waves.push(o)});
   return shade(g);
 }
-// Havet, stranden, ön med fyren och segelbåtar – följer med längst bort
+// Havet, stranden och segelbåtar – följer med längst bort
 function buildSea(){
   const g=new T.Group();
   const sand=mesh(gget("bch",()=>new T.PlaneGeometry(700,20).rotateX(-Math.PI/2)),MAT.sandF,0,.01,-SHORE-6);sand.userData.flat=1;g.add(sand);
@@ -624,7 +623,7 @@ function tierHigh(){const ua=navigator.userAgent;if(/iPhone|iPad|iPod/.test(ua))
 function qLadder(hi){const d=devicePixelRatio||1;return (hi?[[2,1],[1.75,1],[1.75,0],[1.5,0],[1.25,0]]:[[1.5,0],[1.25,0],[1,0]]).map(([p,s])=>[Math.min(p,d),s])}
 function setQ(r,i){const[p,s]=r.ladder[i];r.q=i;r.sun.castShadow=!!s;MAT.blob.visible=!s;if(p!==r.pr){r.pr=p;r.rd.setPixelRatio(p);if(W&&H)r.rd.setSize(W,H,false)}}
 /* --- Målade ytor och himmel (jpg-filer i repot). Tills de laddat visas enkla färger, så spelet startar direkt även på segt nät. --- */
-const ART_V="2";
+const ART_V="3";
 function surfaces(){
   if(MAT.tuft)return;
   TEX.tuft=ctex(256,256,(c,w,h)=>{c.clearRect(0,0,w,h);c.lineCap="round";for(let i=0;i<150;i++){const x=w*(.08+Math.random()*.84),b=x+(x-w/2)*(.3+Math.random()*.6),l=h*(.45+Math.random()*.5),t=Math.random();c.strokeStyle="rgb("+(235-t*40)+","+(235-t*30)+","+(210-t*30)+")";c.lineWidth=2+Math.random()*2.4;c.beginPath();c.moveTo(x,h);c.quadraticCurveTo(x+(b-x)*.3,h-l*.7,b,h-l);c.stroke()}});
