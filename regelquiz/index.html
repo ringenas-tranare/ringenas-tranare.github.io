@@ -129,6 +129,8 @@ function ordning(x){let s=0;for(const ch of x.id)s=(s*31+ch.charCodeAt(0))>>>0;c
 const perMod=m=>FRAGOR.filter(x=>x.m===m);
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 
+// AI-rättning av skrivsvar (Supabase-funktionen rq-ai-grade). Tränarens poäng går alltid före.
+async function aiRatta(body){try{if(!sb)return null;const{data,error}=await sb.functions.invoke("rq-ai-grade",{body});if(error){let j=null;try{j=await error.context.json()}catch(e){}return{error:(j&&j.error)||"fel"}}return data}catch(e){return{error:"fel"}}}
 // ---------- Lagets tillstånd ----------
 let pid=st("rq_pid"),sec=st("rq_sec");if(!pid){pid=rid();sec=rid();st("rq_pid",pid);st("rq_sec",sec)}
 let ans={};try{ans=JSON.parse(st("rq_ans")||"{}")}catch(e){ans={}}
@@ -193,10 +195,10 @@ function fraga(m,i){
  }else{
   const t=h("textarea");t.maxLength=700;t.placeholder="Skriv ert svar. Tänk på alla alternativ och plikten.";
   const utk="rq_utk_"+x.id;t.value=klar?ans[x.id]:(st(utk)||"");if(klar)t.disabled=true;t.oninput=()=>{st(utk,t.value);nx.disabled=!t.value.trim()};c.append(t);
-  const visa=()=>{const s=h("div","svar");s.append(h("b",null,"Svaret är inskickat."),h("p",null,"Facit visas på genomgången. 1 poäng per rätt punkt, max 3."));c.insertBefore(s,row);nx.textContent=i<lista.length-1?"Nästa fråga":"Avsluta modulen";nx.disabled=false;nx.onclick=nasta};
+  const visa=()=>{const s=h("div","svar");s.append(h("b",null,"Svaret är inskickat."),h("p",null,"AI rättar svaret direkt – poängen syns i topplistan. Facit går vi igenom på genomgången, och tränaren kan ändra poängen."));c.insertBefore(s,row);nx.textContent=i<lista.length-1?"Nästa fråga":"Avsluta modulen";nx.disabled=false;nx.onclick=nasta};
   if(klar)visa();else{nx.textContent="Skicka svaret";nx.disabled=!t.value.trim();
    nx.onclick=async()=>{const v=t.value.trim();if(!v)return;if(!confirm("Skicka svaret? Det går inte att ändra efteråt."))return;nx.disabled=true;ans[x.id]=v.slice(0,700);
-    try{await spara();st(utk,null);t.disabled=true;visa()}catch(e){delete ans[x.id];st("rq_ans",JSON.stringify(ans));err.textContent="Kunde inte spara. Kolla nätet och försök igen.";nx.disabled=false}}}
+    try{await spara();st(utk,null);t.disabled=true;visa();aiRatta({pid,qid:x.id})}catch(e){delete ans[x.id];st("rq_ans",JSON.stringify(ans));err.textContent="Kunde inte spara. Kolla nätet och försök igen.";nx.disabled=false}}}
  }
  c.append(row,err);app.append(pr,c);
 }
@@ -242,14 +244,20 @@ async function topplista(){
 let tkod=sessionStorage.getItem("rq_tk")||"",flik="lista",qi=0;
 function tranareLogin(){
  stopp();$("#step").textContent="Tränare";app.className="";app.innerHTML="";
- if(tkod)return tranare();
+ if(tkod){tranare();aiAlla();return}
  const c=h("div","card");c.append(h("p","eyebrow","Tränare"),h("h2",null,"Genomgång och rättning"),wave());
  const ki=h("input");ki.type="password";ki.inputMode="numeric";ki.placeholder="Tränarkod";const err=h("div","err"),b=h("button","btn go","Logga in");b.style.marginTop="14px";
  b.onclick=async()=>{b.disabled=true;const{error}=await sb.rpc("rq_coach",{p_code:ki.value.trim()});b.disabled=false;
   if(error){err.textContent=String(error.message).includes("spärrad")?"För många fel försök. Vänta en kvart.":"Fel kod.";return}
-  tkod=ki.value.trim();sessionStorage.setItem("rq_tk",tkod);tranare()};
+  tkod=ki.value.trim();sessionStorage.setItem("rq_tk",tkod);tranare();aiAlla()};
  const bk=h("button","btn ghost full","Tillbaka");bk.onclick=start;c.append(ki,b,err,bk);app.append(c);
 }
+let aiPagar=false;
+async function aiAlla(knapp){if(aiPagar)return;aiPagar=true;if(knapp){knapp.disabled=true;knapp.textContent="AI rättar…"}
+ const r=await aiRatta({all:true,coach:tkod});aiPagar=false;
+ if(r&&r.error==="ingen-nyckel"){if(knapp)knapp.textContent="AI-rättningen är inte aktiverad än";return}
+ if(knapp){knapp.textContent=r&&!r.error?"Klart: "+r.graded+" rättade"+(r.failed?", "+r.failed+" misslyckades":""):"Kunde inte AI-rätta just nu"}
+ if(flik==="gen")tranare()}
 async function tdata(){const{data,error}=await sb.rpc("rq_coach",{p_code:tkod});if(error){tkod="";sessionStorage.removeItem("rq_tk");throw error}return data||[]}
 async function tranare(){
  stopp();window.scrollTo(0,0);app.innerHTML="";const tb=h("div","tabs");
@@ -279,9 +287,15 @@ function genomgang(box,rows){
  else{const s=h("div","svar");s.style.borderTop="0";s.style.marginTop="0";s.append(h("b",null,"Facit – 1 p per punkt"));const ol=h("ol","facit");x.facit.forEach(f=>ol.append(h("li",null,f)));s.append(ol,h("span","ref",x.r));c.append(s);box.append(c);
   const c2=h("div","card");c2.append(h("h2",null,"Lagens svar"));
   if(!rows.length)c2.append(h("p","small","Inga lag än."));
-  rows.forEach(r=>{const a=(r.answers||{})[x.id],g=(r.grades||{})[x.id];const d=h("div","ta"),w=h("div","who");w.append(h("span",null,r.name),h("span",null,g!=null?g+" p":"ej rättad"));
+  const saknas=rows.filter(r=>(r.answers||{})[x.id]&&!(r.ai||{})[x.id]).length;
+  if(saknas){const b=h("button","btn ghost full","AI-rätta "+saknas+" svar som saknar poäng");b.style.margin="0 0 8px";b.onclick=()=>aiAlla(b);c2.append(b)}
+  rows.forEach(r=>{const a=(r.answers||{})[x.id],g=(r.grades||{})[x.id],ai=(r.ai||{})[x.id];const eff=g!=null?g:ai?ai.p:null;
+   const d=h("div","ta"),w=h("div","who");w.append(h("span",null,r.name),h("span",null,eff==null?(a?"AI rättar…":"–"):eff+" p"+(g!=null?" · tränare":" · AI")));
    d.append(w,h("p",null,a||"Inget svar än."));
-   if(a){const p=h("div","pts");[0,1,2,3].forEach(n=>{const b=h("button",g===n?"on":"",String(n));b.onclick=async()=>{p.querySelectorAll("button").forEach(z=>z.disabled=true);const{error}=await sb.rpc("rq_grade",{p_code:tkod,p_pid:r.pid,p_qid:x.id,p_pts:n});if(error)alert("Kunde inte spara poängen.");tranare()};p.append(b)});d.append(p)}
+   if(ai){const n=h("p","small","AI: "+ai.p+" p – "+ai.why);n.style.margin="0 0 10px";d.append(n)}
+   if(a){const p=h("div","pts");[0,1,2,3].forEach(n=>{const b=h("button",eff===n?"on":"",String(n));b.onclick=async()=>{p.querySelectorAll("button").forEach(z=>z.disabled=true);const{error}=await sb.rpc("rq_grade",{p_code:tkod,p_pid:r.pid,p_qid:x.id,p_pts:n});if(error)alert("Kunde inte spara poängen.");tranare()};p.append(b)});
+    if(g!=null&&ai){const u=h("button",null,"AI");u.title="Använd AI:ns poäng";u.onclick=async()=>{await sb.rpc("rq_grade",{p_code:tkod,p_pid:r.pid,p_qid:x.id,p_pts:null});tranare()};p.append(u)}
+    d.append(p)}
    c2.append(d)});box.append(c2)}
 }
 
