@@ -195,7 +195,7 @@ function fraga(m,i){
  }else{
   const t=h("textarea");t.maxLength=700;t.placeholder="Skriv ert svar. Tänk på alla alternativ och plikten.";
   const utk="rq_utk_"+x.id;t.value=klar?ans[x.id]:(st(utk)||"");if(klar)t.disabled=true;t.oninput=()=>{st(utk,t.value);nx.disabled=!t.value.trim()};c.append(t);
-  const visa=()=>{const s=h("div","svar");s.append(h("b",null,"Svaret är inskickat."),h("p",null,"AI rättar svaret direkt – poängen syns i topplistan. Facit går vi igenom på genomgången, och tränaren kan ändra poängen."));c.insertBefore(s,row);nx.textContent=i<lista.length-1?"Nästa fråga":"Avsluta modulen";nx.disabled=false;nx.onclick=nasta};
+  const visa=()=>{const s=h("div","svar");s.append(h("b",null,"Svaret är inskickat."),h("p",null,"Svaret rättas före genomgången – poängen syns sedan i topplistan. Facit går vi igenom tillsammans."));c.insertBefore(s,row);nx.textContent=i<lista.length-1?"Nästa fråga":"Avsluta modulen";nx.disabled=false;nx.onclick=nasta};
   if(klar)visa();else{nx.textContent="Skicka svaret";nx.disabled=!t.value.trim();
    nx.onclick=async()=>{const v=t.value.trim();if(!v)return;if(!confirm("Skicka svaret? Det går inte att ändra efteråt."))return;nx.disabled=true;ans[x.id]=v.slice(0,700);
     try{await spara();st(utk,null);t.disabled=true;visa();aiRatta({pid,qid:x.id})}catch(e){delete ans[x.id];st("rq_ans",JSON.stringify(ans));err.textContent="Kunde inte spara. Kolla nätet och försök igen.";nx.disabled=false}}}
@@ -255,7 +255,7 @@ function tranareLogin(){
 let aiPagar=false;
 async function aiAlla(knapp){if(aiPagar)return;aiPagar=true;if(knapp){knapp.disabled=true;knapp.textContent="AI rättar…"}
  const r=await aiRatta({all:true,coach:tkod});aiPagar=false;
- if(r&&r.error==="ingen-nyckel"){if(knapp)knapp.textContent="AI-rättningen är inte aktiverad än";return}
+ if(r&&r.error==="ingen-nyckel"){if(knapp)knapp.textContent="Be Claude i chatten: rätta regelquizet";return}
  if(knapp){knapp.textContent=r&&!r.error?"Klart: "+r.graded+" rättade"+(r.failed?", "+r.failed+" misslyckades":""):"Kunde inte AI-rätta just nu"}
  if(flik==="gen")tranare()}
 async function tdata(){const{data,error}=await sb.rpc("rq_coach",{p_code:tkod});if(error){tkod="";sessionStorage.removeItem("rq_tk");throw error}return data||[]}
@@ -290,7 +290,7 @@ function genomgang(box,rows){
   const saknas=rows.filter(r=>(r.answers||{})[x.id]&&!(r.ai||{})[x.id]).length;
   if(saknas){const b=h("button","btn ghost full","AI-rätta "+saknas+" svar som saknar poäng");b.style.margin="0 0 8px";b.onclick=()=>aiAlla(b);c2.append(b)}
   rows.forEach(r=>{const a=(r.answers||{})[x.id],g=(r.grades||{})[x.id],ai=(r.ai||{})[x.id];const eff=g!=null?g:ai?ai.p:null;
-   const d=h("div","ta"),w=h("div","who");w.append(h("span",null,r.name),h("span",null,eff==null?(a?"AI rättar…":"–"):eff+" p"+(g!=null?" · tränare":" · AI")));
+   const d=h("div","ta"),w=h("div","who");w.append(h("span",null,r.name),h("span",null,eff==null?(a?"ej rättad":"–"):eff+" p"+(g!=null?" · tränare":" · AI")));
    d.append(w,h("p",null,a||"Inget svar än."));
    if(ai){const n=h("p","small","AI: "+ai.p+" p – "+ai.why);n.style.margin="0 0 10px";d.append(n)}
    if(a){const p=h("div","pts");[0,1,2,3].forEach(n=>{const b=h("button",eff===n?"on":"",String(n));b.onclick=async()=>{p.querySelectorAll("button").forEach(z=>z.disabled=true);const{error}=await sb.rpc("rq_grade",{p_code:tkod,p_pid:r.pid,p_qid:x.id,p_pts:n});if(error)alert("Kunde inte spara poängen.");tranare()};p.append(b)});
