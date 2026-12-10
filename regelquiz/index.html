@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regelquiz – Ringenäs Tränare</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="fragor.js?v=1"></script>
+<script src="bilder.js?v=2"></script>
+<style>
+/* Ringenäs identitet 2027 */
+:root{color-scheme:dark;--n950:#0a141b;--bg:#101d26;--n700:#172a36;--header:#0d1820;--card:#16262f;--line:rgba(216,200,164,.2);--gold:#e0bb4a;--sand:#d8c8a4;--muted2:#a99d82;--text:#fff;--font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 50% 0,var(--n700),var(--bg) 55%,var(--n950));background-attachment:fixed;color:var(--text);font:400 16px/1.55 var(--font);padding-bottom:env(safe-area-inset-bottom)}
+.bar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:var(--header);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;gap:12px}
+.wm{font:300 12px/1 var(--font);letter-spacing:.32em;color:var(--text);text-decoration:none;white-space:nowrap}
+.wm b{font-weight:600;color:var(--gold)}
+.step{font:400 12px var(--font);letter-spacing:.08em;color:var(--sand);white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:24px 18px 40px}
+main.tv{max-width:1200px}
+.eyebrow{font:600 11px/1.3 var(--font);letter-spacing:.3em;color:var(--sand);text-transform:uppercase;margin:0 0 10px}
+h1,h2{font-weight:300;letter-spacing:.01em;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.1}
+h2{font-size:clamp(21px,5.4vw,28px);line-height:1.25}
+p{margin:0 0 14px;color:var(--sand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 16px}
+label{display:block;font:600 11px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--sand);margin:10px 0 8px}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);font:400 17px var(--font);padding:14px}
+textarea{min-height:150px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{outline:none;border-color:var(--sand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:99px;font:600 15px/1 var(--font);letter-spacing:.04em;border:0;cursor:pointer;text-decoration:none;gap:8px}
+.go{background:var(--gold);color:var(--bg);width:100%}
+.ghost{background:none;color:var(--sand);border:1px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:10px;margin-top:18px}
+.row .btn{flex:1}
+.full{width:100%;margin-top:10px}
+.err{color:var(--sand);font-size:14px;min-height:20px;margin-top:10px}
+.wave{display:block;width:84px;height:8px;margin:2px 0 18px}
+/* moduler */
+.mod{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--text);font:inherit;cursor:pointer;margin:0 0 10px}
+.mod .n{width:38px;height:38px;border-radius:50%;border:1px solid var(--sand);display:flex;align-items:center;justify-content:center;font:300 17px var(--font);color:var(--sand)}
+.mod b{display:block;font-weight:400;font-size:17px}
+.mod small{display:block;color:var(--muted2);font-size:13px;line-height:1.35;margin-top:2px}
+.mod .st{font-size:12px;color:var(--sand);white-space:nowrap}
+.mod.done .n{background:var(--sand);color:var(--bg)}
+/* frågor */
+.prog{height:2px;background:var(--line);border-radius:2px;margin:0 0 18px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sand)}
+.typ{display:inline-block;font:600 10px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--sand);border:1px solid var(--line);border-radius:99px;padding:5px 10px;margin:0 0 12px}
+.img{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px;margin:0 0 16px}
+.img svg{display:block;width:100%;height:auto}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:12px;font:400 16px/1.4 var(--font);padding:14px;cursor:pointer}
+.opt i{font-style:normal;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:600 12px var(--font);color:var(--sand)}
+.opt.on{border-color:var(--sand)}
+.opt.on i{background:var(--sand);color:var(--bg);border-color:var(--sand)}
+.opt.ratt{border-color:var(--sand);background:rgba(216,200,164,.12)}
+.opt.ratt i{background:var(--sand);color:var(--bg)}
+.opt.fel{opacity:.55;text-decoration:line-through;text-decoration-color:var(--muted2)}
+.opt:disabled{cursor:default}
+.svar{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.svar b{font-weight:600;letter-spacing:.04em}
+.svar p{color:var(--text);margin:6px 0 6px}
+.ref{font:600 11px var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--muted2)}
+.facit{margin:8px 0 0;padding:0;list-style:none;counter-reset:f}
+.facit li{position:relative;padding:8px 0 8px 32px;border-top:1px solid var(--line);color:var(--text);font-size:15px;line-height:1.45}
+.facit li:before{counter-increment:f;content:counter(f);position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;border:1px solid var(--sand);color:var(--sand);font:600 11px/22px var(--font);text-align:center}
+.timer{font-variant-numeric:tabular-nums}
+/* topplista */
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sand);margin-right:8px;animation:p 2s infinite}
+@keyframes p{50%{opacity:.25}}
+.lb{margin-top:8px}
+.lr{display:grid;grid-template-columns:34px 1fr repeat(3,40px) 52px;gap:6px;align-items:center;padding:12px 0;border-top:1px solid var(--line);transition:background .6s}
+.lr.h{border-top:0;padding:4px 0;font:600 10px var(--font);letter-spacing:.16em;color:var(--muted2);text-transform:uppercase}
+.lr .pl{font:300 20px var(--font);color:var(--sand);text-align:center}
+.lr .nm{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .nm small{display:block;font-size:11px;color:var(--muted2)}
+.lr .c{text-align:center;color:var(--sand);font-variant-numeric:tabular-nums}
+.lr .t{text-align:right;font:300 22px var(--font);font-variant-numeric:tabular-nums}
+.lr.first .t,.lr.first .nm{color:var(--gold)}
+.lr .mv{font-size:11px;color:var(--sand);margin-left:6px}
+.lr.blink{background:rgba(224,187,74,.12)}
+.dold{font-size:13px;color:var(--muted2);margin-top:12px}
+main.tv .lr{grid-template-columns:60px 1fr repeat(3,90px) 110px;padding:18px 0}
+main.tv .lr .nm{font-size:28px}main.tv .lr .t{font-size:40px}main.tv .lr .pl{font-size:34px}main.tv .lr .c{font-size:22px}main.tv .lr.h{font-size:13px}
+/* tränare */
+.tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;color:var(--sand);font:400 14px var(--font);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--text);border-bottom-color:var(--gold)}
+.qnav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.qnav select{flex:1;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;font:400 15px var(--font);padding:12px}
+.qnav .btn{min-height:44px;padding:0 16px}
+.ta{border-top:1px solid var(--line);padding:12px 0}
+.ta .who{font:600 12px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--sand);display:flex;justify-content:space-between;gap:10px}
+.ta p{color:var(--text);margin:6px 0 10px;white-space:pre-wrap}
+.pts{display:flex;gap:6px}
+.pts button{width:44px;height:40px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--text);font:400 16px var(--font);cursor:pointer}
+.pts button.on{background:var(--sand);color:var(--bg);border-color:var(--sand)}
+.mcl{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.mcl span{color:var(--sand)}
+.mcl.ok span{color:var(--text)}
+.small{font-size:13px;color:var(--muted2)}
+</style>
+</head>
+<body>
+<div class="bar"><a class="wm" href="../">RINGENÄS <b>TRÄNARE</b></a><span class="step" id="step"></span></div>
+<main id="app"></main>
+<script>
+const SB_URL="https://fpodgapzvcvzhutrrsuq.supabase.co",SB_KEY="sb_publishable_HGdeNNMGIc8xby7Kf9Q7fQ_DbKf-6hB";
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const KOD="2023",MODTID=15*60;
+const $=s=>document.querySelector(s),app=$("#app");
+const params=new URLSearchParams(location.search);
+function st(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function rid(){return (crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/-/g,"")}
+function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function wave(){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 84 8");s.classList.add("wave");s.innerHTML='<path d="M1 5 C 12 0, 22 0, 32 4 S 52 8, 62 4 S 76 1, 83 3" fill="none" stroke="#e0bb4a" stroke-width="1.6" stroke-linecap="round"/>';return s}
+function bild(k){if(!k||!BILD[k])return null;const d=h("div","img");d.innerHTML=BILD[k];return d}
+const BOK="ABCD";
+// Samma blandade ordning för alla lag (så "svar B" betyder samma sak på genomgången)
+function ordning(x){let s=0;for(const ch of x.id)s=(s*31+ch.charCodeAt(0))>>>0;const a=x.o.map((_,i)=>i);for(let i=a.length-1;i>0;i--){s=(s*1103515245+12345)>>>0;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const perMod=m=>FRAGOR.filter(x=>x.m===m);
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+
+// ---------- Lagets tillstånd ----------
+let pid=st("rq_pid"),sec=st("rq_sec");if(!pid){pid=rid();sec=rid();st("rq_pid",pid);st("rq_sec",sec)}
+let ans={};try{ans=JSON.parse(st("rq_ans")||"{}")}catch(e){ans={}}
+let lag=st("rq_lag")||"",kod=st("rq_kod")||"";
+let tick=null,poll=null;
+function stopp(){clearInterval(tick);clearTimeout(poll);tick=null;poll=null}
+async function spara(){st("rq_ans",JSON.stringify(ans));if(!sb)throw new Error("offline");const{error}=await sb.rpc("rq_save",{p_code:kod,p_pid:pid,p_secret:sec,p_name:lag,p_answers:ans});if(error)throw error}
+
+function start(){
+ stopp();$("#step").textContent="";app.className="";app.innerHTML="";
+ const c=h("div","card");
+ c.append(h("p","eyebrow","Regelquiz · 2023 års regler"),h("h1",null,"Kan ni reglerna när det gäller?"),wave(),
+  h("p",null,"Tre moduler à cirka 15 minuter. Ett lag, en telefon. Kryssfrågorna ger svar direkt – skrivfrågorna rättar vi tillsammans på genomgången. Modul 3 är dold i topplistan tills vi avslöjar den."));
+ const ki=h("input");ki.placeholder="Koden";ki.value=kod;ki.autocomplete="off";ki.inputMode="numeric";
+ const ni=h("input");ni.placeholder="T.ex. Lag Tourgrupp 1";ni.value=lag;ni.maxLength=30;
+ const err=h("div","err"),b=h("button","btn go","Starta");
+ c.append(h("label",null,"Kod"),ki,h("label",null,"Lagnamn"),ni,h("div",null),b,err);b.style.marginTop="18px";
+ b.onclick=async()=>{if(ki.value.trim()!==KOD){err.textContent="Fel kod.";return}if(!ni.value.trim()){err.textContent="Skriv ert lagnamn.";return}
+  kod=KOD;lag=ni.value.trim().slice(0,30);st("rq_kod",kod);st("rq_lag",lag);b.disabled=true;
+  try{await spara();meny()}catch(e){err.textContent=String(e.message||e).includes("fullt")?"Quizet är fullt.":"Kunde inte ansluta. Kolla nätet och försök igen.";b.disabled=false}};
+ const tl=h("button","btn ghost full","Topplista");tl.onclick=()=>{if(ki.value.trim()!==KOD&&kod!==KOD){err.textContent="Skriv koden först.";return}kod=KOD;st("rq_kod",kod);topplista()};
+ const tr=h("button","btn ghost full","Tränare");tr.onclick=tranareLogin;
+ c.append(tl,tr);app.append(c);
+}
+
+function modStatus(m){const q=perMod(m),n=q.filter(x=>ans[x.id]!=null).length;const r=q.filter(x=>x.t==="mc"&&ans[x.id]===x.c).length,mc=q.filter(x=>x.t==="mc").length;return{n,tot:q.length,r,mc}}
+function meny(){
+ stopp();window.scrollTo(0,0);$("#step").textContent=lag;app.className="";app.innerHTML="";
+ const c=h("div","card");c.append(h("p","eyebrow","Lag "+lag),h("h2",null,"Välj modul"),wave());
+ MODULER.forEach(M=>{const s=modStatus(M.m),b=h("button","mod"+(s.n===s.tot?" done":""));
+  const n=h("span","n",String(M.m)),t=h("div");t.append(h("b",null,M.namn),h("small",null,M.sub));
+  b.append(n,t,h("span","st",s.n===s.tot?"Klar":s.n?s.n+" / "+s.tot:"15 min"));
+  b.onclick=()=>{const i=perMod(M.m).findIndex(x=>ans[x.id]==null);i<0?modKlar(M.m):fraga(M.m,i)};c.append(b)});
+ const tl=h("button","btn ghost full","Topplista");tl.onclick=topplista;
+ const by=h("button","btn ghost full","Byt lag");by.onclick=()=>{if(!confirm("Börja om som ett nytt lag på den här telefonen?"))return;["rq_pid","rq_sec","rq_ans","rq_lag","rq_t1","rq_t2","rq_t3"].forEach(k=>st(k,null));pid=rid();sec=rid();st("rq_pid",pid);st("rq_sec",sec);ans={};lag="";start()};
+ c.append(tl,by);app.append(c);
+}
+
+function klocka(m){let t0=+st("rq_t"+m);if(!t0){t0=Date.now();st("rq_t"+m,String(t0))}
+ const s=$("#step");const upd=()=>{const g=(Date.now()-t0)/1000;s.innerHTML="";const sp=h("span","timer",(g>MODTID?"+":"")+mmss(Math.abs(MODTID-g)));s.append(document.createTextNode("Modul "+m+" · "),sp)};
+ clearInterval(tick);upd();tick=setInterval(upd,1000)}
+
+function fraga(m,i){
+ clearTimeout(poll);window.scrollTo(0,0);klocka(m);app.innerHTML="";
+ const lista=perMod(m),x=lista[i],klar=ans[x.id]!=null;
+ const pr=h("div","prog"),pi=h("i");pi.style.width=((i)/lista.length*100)+"%";pr.append(pi);
+ const c=h("div","card");c.append(h("p","eyebrow","Modul "+m+" · Fråga "+(i+1)+" av "+lista.length),h("span","typ",x.t==="mc"?"Kryssfråga · 1 p":"Skrivfråga · 0–3 p"));
+ const im=bild(x.img);if(im)c.append(im);c.append(h("h2",null,x.q));
+ const err=h("div","err"),row=h("div","row"),bk=h("button","btn ghost","Moduler");bk.onclick=meny;
+ const nx=h("button","btn go");row.append(bk,nx);
+ const nasta=()=>i<lista.length-1?fraga(m,i+1):modKlar(m);
+ if(x.t==="mc"){
+  const ord=ordning(x),g=h("div","opts");let val=klar?ans[x.id]:null;
+  const knappar=ord.map((oi,k)=>{const b=h("button","opt");const l=h("i",null,BOK[k]);b.append(l,h("span",null,x.o[oi]));b.dataset.oi=oi;
+   b.onclick=()=>{if(ans[x.id]!=null)return;val=oi;knappar.forEach(z=>z.classList.toggle("on",z===b));nx.disabled=false};g.append(b);return b});
+  c.append(g);
+  const visa=()=>{knappar.forEach(b=>{const oi=+b.dataset.oi;b.disabled=true;b.classList.remove("on");if(oi===x.c)b.classList.add("ratt");else if(oi===ans[x.id])b.classList.add("fel")});
+   const ok=ans[x.id]===x.c,s=h("div","svar");s.append(h("b",null,ok?"Rätt! +1 poäng":"Fel. Rätt svar är "+BOK[ord.indexOf(x.c)]+"."),h("p",null,x.f),h("span","ref",x.r));c.insertBefore(s,row);
+   nx.textContent=i<lista.length-1?"Nästa fråga":"Avsluta modulen";nx.disabled=false;nx.onclick=nasta};
+  if(klar)visa();else{nx.textContent="Lås svaret";nx.disabled=true;
+   nx.onclick=async()=>{if(val==null)return;nx.disabled=true;ans[x.id]=val;try{await spara();visa()}catch(e){delete ans[x.id];st("rq_ans",JSON.stringify(ans));err.textContent="Kunde inte spara. Kolla nätet och försök igen.";nx.disabled=false}}}
+ }else{
+  const t=h("textarea");t.maxLength=700;t.placeholder="Skriv ert svar. Tänk på alla alternativ och plikten.";
+  const utk="rq_utk_"+x.id;t.value=klar?ans[x.id]:(st(utk)||"");if(klar)t.disabled=true;t.oninput=()=>{st(utk,t.value);nx.disabled=!t.value.trim()};c.append(t);
+  const visa=()=>{const s=h("div","svar");s.append(h("b",null,"Svaret är inskickat."),h("p",null,"Facit visas på genomgången. 1 poäng per rätt punkt, max 3."));c.insertBefore(s,row);nx.textContent=i<lista.length-1?"Nästa fråga":"Avsluta modulen";nx.disabled=false;nx.onclick=nasta};
+  if(klar)visa();else{nx.textContent="Skicka svaret";nx.disabled=!t.value.trim();
+   nx.onclick=async()=>{const v=t.value.trim();if(!v)return;if(!confirm("Skicka svaret? Det går inte att ändra efteråt."))return;nx.disabled=true;ans[x.id]=v.slice(0,700);
+    try{await spara();st(utk,null);t.disabled=true;visa()}catch(e){delete ans[x.id];st("rq_ans",JSON.stringify(ans));err.textContent="Kunde inte spara. Kolla nätet och försök igen.";nx.disabled=false}}}
+ }
+ c.append(row,err);app.append(pr,c);
+}
+
+function modKlar(m){
+ stopp();window.scrollTo(0,0);$("#step").textContent=lag;app.innerHTML="";const s=modStatus(m),M=MODULER[m-1];
+ const c=h("div","card");c.append(h("p","eyebrow","Modul "+m+" klar"),h("h1",null,s.r+" av "+s.mc+" rätt"),wave(),
+  h("p",null,"på kryssfrågorna i "+M.namn.toLowerCase()+". Skrivfrågorna rättas på genomgången."+(m===3?" Modul 3 är dold i topplistan tills vi avslöjar den.":"")));
+ const nx=MODULER.find(z=>modStatus(z.m).n<z.tot||false);
+ if(nx){const b=h("button","btn go","Vidare till modul "+nx.m);b.onclick=()=>{const i=perMod(nx.m).findIndex(x=>ans[x.id]==null);fraga(nx.m,i)};c.append(b)}
+ else c.append(h("p",null,"Alla moduler är klara. Bra jobbat – nu väntar genomgången."));
+ const tl=h("button","btn ghost full","Topplista");tl.onclick=topplista;const mn=h("button","btn ghost full","Moduler");mn.onclick=meny;c.append(tl,mn);app.append(c);
+}
+
+// ---------- Topplista ----------
+let forra={},forraP={};
+function rita(rows,box,opt){
+ const rev=rows.length?rows[0].revealed:false;
+ const L=rows.map(r=>({pid:r.pid,name:r.name,m1:r.m1,m2:r.m2,m3:r.m3,done:r.done,tot:r.m1+r.m2+(rev?(r.m3||0):0)})).sort((a,b)=>b.tot-a.tot||a.name.localeCompare(b.name,"sv"));
+ box.innerHTML="";const hd=h("div","lr h");["","Lag","M1","M2","M3","Tot"].forEach((t,i)=>hd.append(h("span",i>1?"c":"",t)));hd.lastChild.style.textAlign="right";box.append(hd);
+ let plac=0,prev=null;
+ L.forEach((r,i)=>{if(r.tot!==prev){plac=i+1;prev=r.tot}const d=h("div","lr"+(plac===1&&r.tot>0?" first":""));
+  const nm=h("div","nm",r.name);const was=forra[r.pid];
+  if(was&&was!==plac){const mv=h("span","mv",(was>plac?"▲":"▼")+Math.abs(was-plac));nm.append(mv)}
+  nm.append(h("small",null,r.done+" av "+FRAGOR.length+" svar"));
+  if(forraP[r.pid]!=null&&forraP[r.pid]!==r.tot)d.classList.add("blink");
+  d.append(h("span","pl",String(plac)),nm,h("span","c",String(r.m1)),h("span","c",String(r.m2)),h("span","c",rev?String(r.m3??0):"?"),h("span","t",String(r.tot)));box.append(d);
+  setTimeout(()=>d.classList.remove("blink"),1600)});
+ if(!L.length)box.append(h("p","small","Inga lag än."));
+ if(!rev)box.append(h("p","dold","Modul 3 är dold och avslöjas på genomgången. Skrivfrågornas poäng kommer när tränaren rättat."));
+ const nf={},np={};L.forEach((r,i)=>{let p=1;for(const z of L){if(z.tot>r.tot)p++}nf[r.pid]=p;np[r.pid]=r.tot});forra=nf;forraP=np;return rev;
+}
+async function topplista(){
+ stopp();const tv=params.has("tv");app.className=tv?"tv":"";$("#step").textContent=tv?"":"Topplista";app.innerHTML="";
+ const c=h("div","card"),e=h("p","eyebrow");e.append(h("span","live"),document.createTextNode("Live · Regelquiz"));
+ const box=h("div","lb");c.append(e,h("h2",null,"Topplista"),box);
+ if(!tv){const b=h("button","btn ghost full",lag?"Tillbaka":"Start");b.onclick=()=>lag&&ans?meny():start();const t=h("a","btn ghost full","Visa på storskärm");t.href="?tv=1";c.append(b,t)}
+ app.append(c);
+ const hamta=async()=>{try{const{data,error}=await sb.rpc("rq_board",{p_code:KOD});if(error)throw error;rita(data||[],box)}catch(err){box.textContent="Kunde inte hämta topplistan."}poll=setTimeout(hamta,5000)};hamta();
+}
+
+// ---------- Tränare ----------
+let tkod=sessionStorage.getItem("rq_tk")||"",flik="lista",qi=0;
+function tranareLogin(){
+ stopp();$("#step").textContent="Tränare";app.className="";app.innerHTML="";
+ if(tkod)return tranare();
+ const c=h("div","card");c.append(h("p","eyebrow","Tränare"),h("h2",null,"Genomgång och rättning"),wave());
+ const ki=h("input");ki.type="password";ki.inputMode="numeric";ki.placeholder="Tränarkod";const err=h("div","err"),b=h("button","btn go","Logga in");b.style.marginTop="14px";
+ b.onclick=async()=>{b.disabled=true;const{error}=await sb.rpc("rq_coach",{p_code:ki.value.trim()});b.disabled=false;
+  if(error){err.textContent=String(error.message).includes("spärrad")?"För många fel försök. Vänta en kvart.":"Fel kod.";return}
+  tkod=ki.value.trim();sessionStorage.setItem("rq_tk",tkod);tranare()};
+ const bk=h("button","btn ghost full","Tillbaka");bk.onclick=start;c.append(ki,b,err,bk);app.append(c);
+}
+async function tdata(){const{data,error}=await sb.rpc("rq_coach",{p_code:tkod});if(error){tkod="";sessionStorage.removeItem("rq_tk");throw error}return data||[]}
+async function tranare(){
+ stopp();window.scrollTo(0,0);app.innerHTML="";const tb=h("div","tabs");
+ [["lista","Topplista"],["gen","Genomgång"],["admin","Inställningar"]].forEach(([k,t])=>{const b=h("button",flik===k?"on":"",t);b.onclick=()=>{flik=k;tranare()};tb.append(b)});
+ const box=h("div");app.append(tb,box);
+ let rows;try{rows=await tdata()}catch(e){tranareLogin();return}
+ if(flik==="lista"){const c=h("div","card"),e=h("p","eyebrow");e.append(h("span","live"),document.createTextNode("Live · "+rows.length+" lag"));const lb=h("div","lb");c.append(e,h("h2",null,"Topplista"),lb);
+  const rev=rows.length?rows[0].revealed:false;
+  const a=h("button","btn go",rev?"Dölj modul 3 igen":"Avslöja!");a.style.marginTop="16px";a.onclick=async()=>{a.disabled=true;await sb.rpc("rq_reveal",{p_code:tkod,p_on:!rev});tranare()};
+  const t=h("a","btn ghost full","Visa på storskärm");t.href="?tv=1";c.append(a,t);box.append(c);
+  const loop=async()=>{try{const r=await tdata();rita(r.map(z=>({...z,m3:z.revealed?z.m3:null})),lb)}catch(e){}poll=setTimeout(loop,5000)};loop()}
+ else if(flik==="gen")genomgang(box,rows);
+ else{const c=h("div","card");c.append(h("h2",null,"Inställningar"),h("p",null,"Allt rensas automatiskt varje natt. Ska ni köra quizet igen samma dag kan du nollställa här."));
+  const r=h("button","btn ghost full","Nollställ alla lag nu");r.onclick=async()=>{if(!confirm("Radera alla lag och svar? Det går inte att ångra."))return;await sb.rpc("rq_reset",{p_code:tkod});flik="lista";tranare()};
+  const lo=h("button","btn ghost full","Logga ut");lo.onclick=()=>{tkod="";sessionStorage.removeItem("rq_tk");start()};
+  c.append(h("p","small","Lagens kod: "+KOD+". Facit och förklaringar finns i Genomgång."),r,lo);box.append(c)}
+}
+function genomgang(box,rows){
+ const x=FRAGOR[qi];const nav=h("div","qnav"),pv=h("button","btn ghost","‹"),nx=h("button","btn ghost","›"),sel=h("select");
+ FRAGOR.forEach((z,i)=>{const o=h("option",null,"M"+z.m+" · "+(perMod(z.m).indexOf(z)+1)+(z.t==="tx"?" · skriv":"")+" – "+z.q.slice(0,46)+"…");o.value=i;if(i===qi)o.selected=true;sel.append(o)});
+ sel.onchange=()=>{qi=+sel.value;tranare()};pv.onclick=()=>{qi=(qi+FRAGOR.length-1)%FRAGOR.length;tranare()};nx.onclick=()=>{qi=(qi+1)%FRAGOR.length;tranare()};
+ pv.disabled=false;nav.append(pv,sel,nx);box.append(nav);
+ const c=h("div","card");c.append(h("p","eyebrow","Modul "+x.m+" · "+(x.t==="mc"?"Kryssfråga":"Skrivfråga")));const im=bild(x.img);if(im)c.append(im);c.append(h("h2",null,x.q));
+ if(x.t==="mc"){const ord=ordning(x);const ul=h("div");ord.forEach((oi,k)=>{const d=h("div","mcl"+(oi===x.c?" ok":""));const vem=rows.filter(r=>(r.answers||{})[x.id]===oi).map(r=>r.name);
+   d.append(h("div",null,BOK[k]+". "+x.o[oi]+(oi===x.c?"  ✓":"")),h("span",null,vem.length?vem.join(", "):"–"));ul.append(d)});
+  const s=h("div","svar");s.append(h("b",null,"Förklaring"),h("p",null,x.f),h("span","ref",x.r));c.append(ul,s);box.append(c)}
+ else{const s=h("div","svar");s.style.borderTop="0";s.style.marginTop="0";s.append(h("b",null,"Facit – 1 p per punkt"));const ol=h("ol","facit");x.facit.forEach(f=>ol.append(h("li",null,f)));s.append(ol,h("span","ref",x.r));c.append(s);box.append(c);
+  const c2=h("div","card");c2.append(h("h2",null,"Lagens svar"));
+  if(!rows.length)c2.append(h("p","small","Inga lag än."));
+  rows.forEach(r=>{const a=(r.answers||{})[x.id],g=(r.grades||{})[x.id];const d=h("div","ta"),w=h("div","who");w.append(h("span",null,r.name),h("span",null,g!=null?g+" p":"ej rättad"));
+   d.append(w,h("p",null,a||"Inget svar än."));
+   if(a){const p=h("div","pts");[0,1,2,3].forEach(n=>{const b=h("button",g===n?"on":"",String(n));b.onclick=async()=>{p.querySelectorAll("button").forEach(z=>z.disabled=true);const{error}=await sb.rpc("rq_grade",{p_code:tkod,p_pid:r.pid,p_qid:x.id,p_pts:n});if(error)alert("Kunde inte spara poängen.");tranare()};p.append(b)});d.append(p)}
+   c2.append(d)});box.append(c2)}
+}
+
+// ---------- Start ----------
+if(params.has("tv"))topplista();
+else if(params.has("tranare"))tranareLogin();
+else if(kod===KOD&&lag)meny();else start();
+</script>
+</body>
+</html>
