@@ -121,7 +121,7 @@ const params=new URLSearchParams(location.search);
 function st(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function rid(){return (crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/-/g,"")}
 function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function wave(){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 84 8");s.classList.add("wave");s.innerHTML='<path d="M1 5 C 12 0, 22 0, 32 4 S 52 8, 62 4 S 76 1, 83 3" fill="none" stroke="#e0bb4a" stroke-width="1.6" stroke-linecap="round"/>';return s}
+function wave(){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 84 8");s.classList.add("wave");s.innerHTML='<path d="M1 4 H83" fill="none" stroke="#e0bb4a" stroke-width="1.6" stroke-linecap="round"/>';return s}
 function bild(k){if(!k||!BILD[k])return null;const d=h("div","img");d.innerHTML=BILD[k];return d}
 const BOK="ABCD";
 // Samma blandade ordning för alla lag (så "svar B" betyder samma sak på genomgången)

@@ -428,7 +428,7 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
 {
 const $=id=>document.getElementById(id);
 const deck=$('deck'),slides=[...deck.querySelectorAll('.slide')],ag=$('agenda');
-const wave='<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5 Q12 1 25 4.5 T50 4 T75 4.5 T99 3" fill="none" stroke="#e0bb4a" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+const wave='<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 4 H99" fill="none" stroke="#e0bb4a" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
 document.querySelectorAll('.w').forEach(w=>w.insertAdjacentHTML('beforeend',wave));
 /* röda tråden: DECADE-raden */
 const DL=['Spelas som','Spridning','Baseline · mål','Target · sikte','90 %','Execute'];
